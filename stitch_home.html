@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Half-Fried - Street Umami Reloaded</title>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;700;900&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-high": "#e4e2e1",
+                        "surface-container": "#eae7e7",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#2f2f2e",
+                        "primary-dim": "#8e3000",
+                        "tertiary-container": "#e4f268",
+                        "surface": "#f9f6f5",
+                        "on-tertiary-fixed-variant": "#5c6400",
+                        "secondary-fixed-dim": "#ffb373",
+                        "on-secondary-fixed-variant": "#7b4200",
+                        "tertiary": "#586000",
+                        "on-error": "#ffefee",
+                        "inverse-primary": "#f96f33",
+                        "error-dim": "#9f0519",
+                        "on-tertiary-container": "#525a00",
+                        "surface-tint": "#a23800",
+                        "primary-fixed-dim": "#f26a2f",
+                        "on-primary-fixed-variant": "#531900",
+                        "surface-variant": "#dfdcdc",
+                        "on-primary-container": "#431200",
+                        "on-secondary-container": "#6e3a00",
+                        "error-container": "#fb5151",
+                        "surface-dim": "#d6d4d3",
+                        "on-secondary": "#fff0e6",
+                        "primary": "#a23800",
+                        "on-surface-variant": "#5c5b5b",
+                        "on-tertiary-fixed": "#404700",
+                        "tertiary-fixed": "#e4f268",
+                        "on-background": "#2f2f2e",
+                        "surface-container-highest": "#dfdcdc",
+                        "tertiary-dim": "#4d5400",
+                        "primary-fixed": "#ff7941",
+                        "surface-bright": "#f9f6f5",
+                        "inverse-on-surface": "#9e9c9c",
+                        "background": "#f9f6f5",
+                        "on-primary": "#ffefeb",
+                        "secondary-dim": "#7a4100",
+                        "inverse-surface": "#0e0e0e",
+                        "outline-variant": "#afadac",
+                        "on-secondary-fixed": "#522a00",
+                        "on-error-container": "#570008",
+                        "on-primary-fixed": "#000000",
+                        "secondary-container": "#ffc699",
+                        "tertiary-fixed-dim": "#d6e35b",
+                        "error": "#b31b25",
+                        "on-tertiary": "#effc71",
+                        "secondary": "#8b4b00",
+                        "outline": "#787676",
+                        "secondary-fixed": "#ffc699",
+                        "surface-container-low": "#f3f0ef",
+                        "primary-container": "#ff7941"
+                    },
+                    fontFamily: {
+                        "headline": ["Epilogue", "sans-serif"],
+                        "body": ["Plus Jakarta Sans", "sans-serif"],
+                        "label": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Epilogue', sans-serif; }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col group/design-root overflow-x-hidden">
+<div class="flex items-center bg-surface p-4 pb-2 justify-between sticky top-0 z-50 shadow-sm">
+<div class="flex flex-col">
+<span class="text-on-surface-variant text-xs font-label uppercase tracking-wider">Select Your Outlet</span>
+<div class="flex items-center gap-1 cursor-pointer">
+<h2 class="text-on-surface font-headline text-lg font-bold leading-tight tracking-[-0.015em]">Kowloon Central</h2>
+<div class="text-primary">
+<span class="material-symbols-outlined" style="font-size: 24px;">expand_more</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-high transition-colors relative">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="absolute top-0 right-0 w-3 h-3 bg-error rounded-full border-2 border-surface"></span>
+</button>
+</div>
+</div>
+<main class="flex-1 overflow-y-auto pb-24">
+<div class="@container px-4 py-2">
+<div class="flex min-h-[400px] flex-col gap-6 bg-cover bg-center bg-no-repeat @[480px]:min-h-[480px] rounded-2xl items-center justify-center p-6 relative overflow-hidden shadow-md" style='background-image: linear-gradient(to bottom, rgba(14, 14, 14, 0.4) 0%, rgba(14, 14, 14, 0.8) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuBXqDdiyLoj9BmWRsjgxpJrKRrUxmr1vDrTBO7FivGFL9WUUfskrDCZVZlpiu-NgRbk2x4r69IUK9e9iN4E-mRVUW6ObdTi-uY_uwsdnIhbvhFVqImD3zaZ-grC7w_Ah2294wTzytkdXppzIR7vv05TC_CW-SoJudfjMdQFfKDVRYDVbOMLyql_8lz6bDeqwvDs2CtRqwG-F6Xb9N67lFsVbGMHVBBHF-QqPJa4g0kLHjbKTJJspELPUyG_R8raQf-SzWv8N4B2t6w");'>
+<div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/80 to-transparent"></div>
+<div class="flex flex-col gap-3 text-center relative z-10 max-w-lg mt-auto pb-4">
+<span class="text-primary-fixed font-label font-bold tracking-widest uppercase text-sm">Half-Fried Originals</span>
+<h1 class="text-on-primary font-headline text-4xl font-black leading-tight tracking-[-0.033em] @[480px]:text-5xl drop-shadow-lg">
+                        STREET UMAMI RELOADED
+                    </h1>
+<p class="text-surface-container-lowest font-body text-sm font-medium leading-relaxed @[480px]:text-base opacity-90">
+                        Experience authentic wok hei flavors with our signature high-heat street food creations.
+                    </p>
+<button class="mt-4 flex self-center min-w-[140px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-12 px-6 bg-primary text-on-primary font-label text-base font-bold leading-normal tracking-wide shadow-lg hover:bg-surface-tint transition-colors">
+<span class="material-symbols-outlined mr-2">local_fire_department</span>
+                        Order Now
+                    </button>
+</div>
+</div>
+</div>
+<section class="mt-4">
+<div class="flex items-center justify-between px-4 pb-2 pt-4">
+<h2 class="text-on-surface font-headline text-[22px] font-bold leading-tight tracking-[-0.015em]">Quick Order</h2>
+<a class="text-primary font-label text-sm font-bold" href="#">See All</a>
+</div>
+<div class="grid grid-cols-2 gap-x-4 gap-y-6 px-4 pb-8 pt-2">
+<div class="flex flex-col group cursor-pointer">
+<div class="w-full aspect-square bg-cover bg-center rounded-xl mb-3 relative overflow-hidden shadow-sm" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAeuFnQNjylKU3_hdMydYHXdcv1gtMUjymDcK6R01lHoRmXYZBis3pb8LyA9suSb3sLE7GW47140hgXUsxelAoT_tHPZloIkwwtvxTfuV0TKZcfoB-G7r6ZstEeXJCm4TxPOkxIMCydZ9_EEWee09w9c_sPbhEci3dahvOm5rbEJdXZLdKAUuC6nRRMMZ-sFi4ShZF5UHhWDC9yEuf-OLHab92nigO6FfyHpr2Oiyb_CezTdGDQ-M5Shfn4L6gqt3gMrdKjaJT7E_A");'>
+<div class="absolute top-2 right-2 bg-surface-container-lowest/90 backdrop-blur-sm rounded-full p-1 shadow-sm">
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<div class="absolute bottom-0 inset-x-0 h-1/2 bg-gradient-to-t from-inverse-surface/60 to-transparent"></div>
+<span class="absolute bottom-2 left-2 text-on-primary font-label font-bold text-sm">$8.50</span>
+</div>
+<div>
+<h3 class="text-on-surface font-headline text-base font-bold leading-tight mb-1 group-hover:text-primary transition-colors line-clamp-2">Ghost Chilli Truffle Crunch Fries</h3>
+<p class="text-on-surface-variant font-body text-xs font-medium">Spicy &amp; Crispy</p>
+</div>
+</div>
+<div class="flex flex-col group cursor-pointer">
+<div class="w-full aspect-square bg-cover bg-center rounded-xl mb-3 relative overflow-hidden shadow-sm" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDEWLbIXPttX9LtDtyc0ZFcykgc62AUrpfrZq1zMlVs5ZKp6sVlhoSA2LksJtoFgtN7J9hgZ9i6vAQT_IIvINyCd_NSUxH2GZm--CiLMj0ewYRcwJn2DlqDXJcaIYm2kurIAJi832sfma5ay61kV5HbV6DvmOBqsuvIuBsfBNWIK1niK9qWuC5kS98tflRn-GDewu9wxTvX7QjW9ZlffvP4KRxRu6M3X9JPxKZ46gzM2KjlrjD6aSLwYrKCXShrD9redDaIBLqDuCI");'>
+<div class="absolute top-2 left-2 bg-error text-on-error text-[10px] font-bold px-2 py-1 rounded-sm uppercase tracking-wider shadow-sm">Popular</div>
+<div class="absolute bottom-0 inset-x-0 h-1/2 bg-gradient-to-t from-inverse-surface/60 to-transparent"></div>
+<span class="absolute bottom-2 left-2 text-on-primary font-label font-bold text-sm">$12.00</span>
+</div>
+<div>
+<h3 class="text-on-surface font-headline text-base font-bold leading-tight mb-1 group-hover:text-primary transition-colors line-clamp-2">Signature Fire Noodles</h3>
+<p class="text-on-surface-variant font-body text-xs font-medium">Authentic Wok Hei</p>
+</div>
+</div>
+<div class="flex flex-col group cursor-pointer">
+<div class="w-full aspect-square bg-cover bg-center rounded-xl mb-3 relative overflow-hidden shadow-sm" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAHUkwHg6Zt0mKVCpaxnWOQs4Vzq4cqzvxbsZI9x8co7hVDzFVM7n88g7O3B3Dk3SrEVF6JzowiUYNybNgaNLYJLNaC6BbR-5m840qzdfPFs_kICMDXjZAjS1GJGhZZkkAPQ5_v6Y4zYSt6T_n9MgbRnVgAlWfHiGaeCJ2xCUytK254o5qgBDD4_g4oSmy2Hbr63-CqPad8eok7xoEicGkhDmNE-GdH3zETcibPGeb86qLo7BPvIcb7WvaE755fWidv08cvQjemPmk");'>
+<div class="absolute bottom-0 inset-x-0 h-1/2 bg-gradient-to-t from-inverse-surface/60 to-transparent"></div>
+<span class="absolute bottom-2 left-2 text-on-primary font-label font-bold text-sm">$6.50</span>
+</div>
+<div>
+<h3 class="text-on-surface font-headline text-base font-bold leading-tight mb-1 group-hover:text-primary transition-colors line-clamp-2">Golden Lava Dumplings</h3>
+<p class="text-on-surface-variant font-body text-xs font-medium">Crispy Exterior</p>
+</div>
+</div>
+<div class="flex flex-col group cursor-pointer">
+<div class="w-full aspect-square bg-cover bg-center rounded-xl mb-3 relative overflow-hidden shadow-sm" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBXqDdiyLoj9BmWRsjgxpJrKRrUxmr1vDrTBO7FivGFL9WUUfskrDCZVZlpiu-NgRbk2x4r69IUK9e9iN4E-mRVUW6ObdTi-uY_uwsdnIhbvhFVqImD3zaZ-grC7w_Ah2294wTzytkdXppzIR7vv05TC_CW-SoJudfjMdQFfKDVRYDVbOMLyql_8lz6bDeqwvDs2CtRqwG-F6Xb9N67lFsVbGMHVBBHF-QqPJa4g0kLHjbKTJJspELPUyG_R8raQf-SzWv8N4B2t6w"); background-size: cover; background-position: center;'>
+<div class="absolute bottom-0 inset-x-0 h-1/2 bg-gradient-to-t from-inverse-surface/60 to-transparent"></div>
+<span class="absolute bottom-2 left-2 text-on-primary font-label font-bold text-sm">$10.50</span>
+</div>
+<div>
+<h3 class="text-on-surface font-headline text-base font-bold leading-tight mb-1 group-hover:text-primary transition-colors line-clamp-2">Wok-Charred Beef Ho Fun</h3>
+<p class="text-on-surface-variant font-body text-xs font-medium">High Flame Char</p>
+</div>
+</div>
+</div>
+</section>
+<section class="mt-2 px-4">
+<h2 class="text-on-surface font-headline text-lg font-bold leading-tight mb-4">Explore Menu</h2>
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-surface-container rounded-xl p-4 flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-primary text-3xl">ramen_dining</span>
+<span class="font-label text-sm font-bold text-on-surface">Noodles</span>
+</div>
+<div class="bg-surface-container rounded-xl p-4 flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-secondary text-3xl">rice_bowl</span>
+<span class="font-label text-sm font-bold text-on-surface">Rice Bowls</span>
+</div>
+<div class="bg-surface-container rounded-xl p-4 flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-tertiary text-3xl">tapas</span>
+<span class="font-label text-sm font-bold text-on-surface">Sides</span>
+</div>
+<div class="bg-surface-container rounded-xl p-4 flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-error text-3xl">local_drink</span>
+<span class="font-label text-sm font-bold text-on-surface">Drinks</span>
+</div>
+</div>
+</section>
+<section class="mt-8 px-4 pb-8">
+<div class="bg-inverse-surface rounded-2xl p-6 text-on-primary relative overflow-hidden">
+<div class="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')]"></div>
+<div class="relative z-10 flex flex-col items-start gap-4">
+<div class="w-12 h-1 bg-primary rounded-full"></div>
+<h2 class="font-headline text-2xl font-black">Wok Hei Mastery</h2>
+<p class="font-body text-sm text-surface-container-low opacity-90 leading-relaxed">
+                        It's more than just cooking; it's the breath of the wok. We harness extreme heat to lock in the complex, smoky flavors that define true street food umami. Every dish is a fiery performance.
+                    </p>
+<button class="mt-2 text-primary-fixed font-label text-sm font-bold uppercase tracking-wider flex items-center hover:text-primary-fixed-dim transition-colors">
+                        Read Our Story <span class="material-symbols-outlined ml-1 text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<div class="fixed bottom-0 left-0 right-0 flex gap-2 border-t border-surface-variant bg-surface px-4 pb-3 pt-2 z-50">
+<a class="flex flex-1 flex-col items-center justify-end gap-1 rounded-full text-primary" href="#">
+<div class="text-primary flex h-8 items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">house</span>
+</div>
+<p class="text-primary text-xs font-label font-bold leading-normal tracking-[0.015em]">Home</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined">list</span>
+</div>
+<p class="text-xs font-label font-medium leading-normal tracking-[0.015em]">Menu</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined">calendar_clock</span>
+</div>
+<p class="text-xs font-label font-medium leading-normal tracking-[0.015em]">Orders</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined">verified_user</span>
+</div>
+<p class="text-xs font-label font-medium leading-normal tracking-[0.015em]">Profile</p>
+</a>
+</div>
+
+</body></html>

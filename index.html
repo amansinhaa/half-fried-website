@@ -1,0 +1,1869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+    <title>Half Fried - Select Outlet</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <script id="tailwind-config">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#A61F1F",
+                        secondary: "#FFA500",
+                        background: "#FFF9F6",
+                        surface: "#F5E1D1",
+                        "surface-light": "#FFF5EF",
+                        "surface-dark": "#FFE5B4",
+                        success: "#28A745",
+                        "text-main": "#333333",
+                        "text-light": "#777777",
+                        "text-brown": "#4A2A2A"
+                    },
+                    fontFamily: {
+                        "serif": ["'Playfair Display'", "serif"],
+                        "sans": ["Roboto", "sans-serif"]
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px rgba(0,0,0,0.05)',
+                        'floating': '0 8px 30px rgba(166, 31, 31, 0.15)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .material-symbols-outlined.filled { font-variation-settings: 'FILL' 1; }
+        body { font-family: 'Roboto', sans-serif; background-color: #FFF9F6; -webkit-tap-highlight-color: transparent; }
+        h1, h2, h3, h4, .font-serif { font-family: 'Playfair Display', serif; }
+        
+        /* Hide scrollbars for cleaner mobile look */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* Global utility to hide generic screen wrappers */
+        .screen { display: none; padding-bottom: 90px; /* space for bottom nav */ }
+        .screen.active { display: block; animation: fadeIn 0.3s ease; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Order Type Toggles */
+        .order-type-btn.active {
+            border: 2px solid #A61F1F;
+        }
+
+        /* Nav active icon */
+        .nav-item.active .nav-icon-wrapper {
+            background-color: #A61F1F;
+            color: white;
+            padding: 12px;
+            border-radius: 50%;
+            transform: translateY(-10px);
+            box-shadow: 0 4px 15px rgba(166,31,31,0.3);
+        }
+    </style>
+</head>
+<body class="text-text-main">
+    
+    <!-- MOBILE APP (shown on small screens only) -->
+    <div class="lg:hidden">
+    <div id="app-container" class="max-w-[480px] mx-auto min-h-screen relative bg-background shadow-2xl overflow-x-hidden">
+        
+        <!-- 1. OUTLET SELECTOR SCREEN -->
+        <div id="screen-outlet" class="screen active pb-6">
+            <!-- Header -->
+            <div class="flex items-center px-4 pt-6 pb-4">
+                <span class="material-symbols-outlined text-primary text-xl cursor-pointer" onclick="alert('Back action placeholder')">arrow_back_ios_new</span>
+                <h1 class="flex-grow text-center text-xl font-sans font-bold text-primary mr-5">Select Your Outlet</h1>
+                <span class="material-symbols-outlined text-primary text-2xl">location_on</span>
+            </div>
+            
+            <div class="px-4 space-y-6">
+                <!-- Search Box -->
+                <div class="relative">
+                    <span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-text-light">search</span>
+                    <input type="text" placeholder="Search city or area..." class="w-full bg-surface-light text-sm rounded-[15px] py-4 pl-12 pr-4 border-none focus:ring-2 focus:ring-primary outline-none text-text-main shadow-sm" />
+                </div>
+                
+                <!-- Detect Location -->
+                <button class="w-full bg-surface py-3 rounded-2xl flex items-center justify-center gap-2" onclick="alert('Detecting your accurate location...')">
+                    <span class="material-symbols-outlined text-primary font-bold">my_location</span>
+                    <span class="text-text-brown font-bold text-sm">Detect My Location</span>
+                </button>
+                
+                <!-- View Toggles -->
+                <div class="flex gap-4">
+                    <button class="flex-1 flex items-center justify-center gap-2 bg-primary text-white py-3 rounded-2xl shadow-sm" onclick="alert('List view is already active')">
+                        <span class="material-symbols-outlined filled text-lg">format_list_bulleted</span>
+                        <span class="font-bold text-sm">List View</span>
+                    </button>
+                    <button class="flex-1 flex items-center justify-center gap-2 bg-surface-dark text-text-brown py-3 rounded-2xl shadow-sm">
+                        <span class="material-symbols-outlined text-lg">map</span>
+                        <span class="font-bold text-sm cursor-pointer" onclick="alert('Map view coming soon')">Map View</span>
+                    </button>
+                </div>
+
+                <!-- Outlet Cards -->
+                <div class="space-y-4" id="outlet-list">
+                    <!-- Dynamic from JS -->
+                </div>
+
+                <!-- Order Type -->
+                <div class="pt-4">
+                    <h3 class="font-serif font-bold text-xl text-text-brown mb-4">How would you like to order?</h3>
+                    <div class="flex gap-4 js-order-types">
+                        <div class="flex-1 bg-surface-light rounded-2xl p-3 text-center cursor-pointer order-type-btn active" onclick="selectOrderType('delivery')">
+                            <div class="w-12 h-12 bg-white rounded-full mx-auto flex items-center justify-center shadow-sm mb-2">
+                                <span class="material-symbols-outlined text-primary filled">two_wheeler</span>
+                            </div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-text-brown">Delivery</span>
+                        </div>
+                        <div class="flex-1 bg-surface-light rounded-2xl p-3 text-center cursor-pointer order-type-btn" onclick="selectOrderType('dine-in')">
+                            <div class="w-12 h-12 bg-white rounded-full mx-auto flex items-center justify-center shadow-sm mb-2">
+                                <span class="material-symbols-outlined text-primary filled">restaurant</span>
+                            </div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-text-brown">Dine-in</span>
+                        </div>
+                        <div class="flex-1 bg-surface-light rounded-2xl p-3 text-center cursor-pointer order-type-btn" onclick="selectOrderType('takeaway')">
+                            <div class="w-12 h-12 bg-white rounded-full mx-auto flex items-center justify-center shadow-sm mb-2">
+                                <span class="material-symbols-outlined text-primary filled">shopping_bag</span>
+                            </div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-text-brown">Takeaway</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTA -->
+                <div class="pt-4 pb-8">
+                    <button class="w-full bg-gradient-to-r from-primary to-secondary text-white font-bold py-4 rounded-full shadow-floating text-lg hover:opacity-90 active:scale-95 transition-all" onclick="navigate('screen-home')">
+                        Confirm Selection
+                    </button>
+                </div>
+                
+                <!-- Footer -->
+                <div class="text-center pb-8 opacity-60">
+                    <h4 class="font-serif italic font-bold text-primary text-xl">Half Fried</h4>
+                    <p class="text-xs text-text-light mt-1">© 2024 Authentic Chinese</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. HOMEPAGE SCREEN -->
+        <div id="screen-home" class="screen">
+            <!-- Header -->
+            <div class="flex items-center justify-between px-4 pt-6 pb-4">
+                <div class="flex items-center gap-1 cursor-pointer" onclick="navigate('screen-outlet')">
+                    <span class="material-symbols-outlined text-primary filled">location_on</span>
+                    <span class="font-bold text-sm text-text-main" id="home-branch-name">Central District</span>
+                </div>
+                <h1 class="text-2xl font-serif italic font-bold text-primary">Half <span class="text-secondary">Fried</span></h1>
+            </div>
+
+            <!-- Hero Section -->
+            <div class="px-4">
+                <div class="relative w-full h-64 rounded-3xl overflow-hidden shadow-soft">
+                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2Np1oVk2NATL78J7sLLGjdckC-a1y7AFpGe-hbvJJDtGtF_jcfdPrkikHEFEZQEmD3EAxZfS_zLXz98qBlUbrv_aRO2S5C0qXDHCZZsJFr9FPeT2pKXvyAQu7X7mqhyDDLqSoS3PetkVxH5f6rztHe5lC1YDD9SMaUtn1iaQ5vU9XwwA5UW4xMvCj1E-ee45pow5bgOt35s_7-A6f6S2aflUJYQjmyDj-4iAF9E8-afQekjo-1U7uH6CKRwckF5YisAX0v9mTEkY" class="w-full h-full object-cover" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                    <div class="absolute bottom-4 left-4 right-4">
+                        <h2 class="font-serif text-3xl font-bold text-white mb-1">Real Chinese.<br>Real Taste.</h2>
+                        <p class="text-white/80 text-sm mb-4">Authentic wok-seared heat.</p>
+                        <button class="bg-gradient-to-r from-primary to-secondary text-white px-6 py-2 rounded-full font-bold shadow-md hover:opacity-90 active:scale-95 transition-all w-max" onclick="navigate('screen-menu')">
+                            Order Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="flex justify-between px-6 py-8">
+                <div class="flex flex-col items-center">
+                    <div class="w-14 h-14 bg-red-50 rounded-full flex items-center justify-center mb-2">
+                        <span class="material-symbols-outlined text-primary text-3xl font-light">eco</span>
+                    </div>
+                    <span class="text-[10px] font-bold text-text-brown uppercase text-center tracking-wide">Fresh<br>Ingredients</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="w-14 h-14 bg-red-50 rounded-full flex items-center justify-center mb-2">
+                        <span class="material-symbols-outlined text-primary text-3xl font-light">local_shipping</span>
+                    </div>
+                    <span class="text-[10px] font-bold text-text-brown uppercase text-center tracking-wide">Fast<br>Delivery</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="w-14 h-14 bg-red-50 rounded-full flex items-center justify-center mb-2">
+                        <span class="material-symbols-outlined text-primary text-3xl font-light">restaurant</span>
+                    </div>
+                    <span class="text-[10px] font-bold text-text-brown uppercase text-center tracking-wide">20+<br>Years</span>
+                </div>
+            </div>
+
+            <!-- Signature Picks -->
+            <div class="pl-4 pb-6">
+                <div class="flex justify-between items-center pr-4 mb-4">
+                    <h3 class="font-serif font-bold text-2xl text-text-brown">Signature Picks</h3>
+                    <span class="text-xs font-bold text-primary flex items-center cursor-pointer active:opacity-70" onclick="navigate('screen-menu')">See All <span class="material-symbols-outlined text-[16px]">chevron_right</span></span>
+                </div>
+                <div class="flex gap-4 overflow-x-auto no-scrollbar pr-4 pb-4" id="home-signature-list">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- New Additions -->
+            <div class="pl-4 pb-6">
+                <div class="flex justify-between items-center pr-4 mb-4">
+                    <h3 class="font-serif font-bold text-2xl text-text-brown">New Additions</h3>
+                    <span class="text-xs font-bold text-primary flex items-center cursor-pointer active:opacity-70" onclick="navigate('screen-menu')">See All <span class="material-symbols-outlined text-[16px]">chevron_right</span></span>
+                </div>
+                <div class="flex gap-4 overflow-x-auto no-scrollbar pr-4 pb-4" id="home-new-list">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+            
+            <!-- App Promo -->
+            <div class="px-4 pb-8">
+               <div class="bg-zinc-800 rounded-3xl p-6 flex items-center justify-between shadow-floating cursor-pointer active:scale-[0.98] transition-transform" onclick="alert('Opening App Store/Google Play...')">
+                   <div>
+                       <h3 class="font-serif font-bold text-xl text-white mb-1">Download the App</h3>
+                       <p class="text-zinc-400 text-xs mb-4">Get exclusive app-only rewards.</p>
+                       <div class="flex gap-2">
+                           <button class="bg-black border border-zinc-600 rounded-lg px-2 py-1 text-white text-[10px] font-bold" onclick="event.stopPropagation(); alert('App Store coming soon!')">App Store</button>
+                           <button class="bg-black border border-zinc-600 rounded-lg px-2 py-1 text-white text-[10px] font-bold" onclick="event.stopPropagation(); alert('Google Play coming soon!')">Google Play</button>
+                       </div>
+                   </div>
+                   <div class="w-16 h-24 bg-zinc-700/50 rounded-lg border-4 border-zinc-600 flex items-center justify-center flex-shrink-0">
+                       <span class="material-symbols-outlined text-zinc-400">phone_iphone</span>
+                   </div>
+               </div>
+            </div>
+
+            <!-- Customer Reviews -->
+            <div class="px-4 pb-8">
+                <h3 class="font-serif font-bold text-2xl text-text-brown mb-4">Hear From Fans</h3>
+                <div class="space-y-4">
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-gray-100">
+                        <div class="flex gap-1 text-secondary mb-2 text-sm"><span class="material-symbols-outlined filled text-sm">star</span><span class="material-symbols-outlined filled text-sm">star</span><span class="material-symbols-outlined filled text-sm">star</span><span class="material-symbols-outlined filled text-sm">star</span><span class="material-symbols-outlined filled text-sm">star</span></div>
+                        <p class="font-serif text-text-main italic mb-3">"The Chilli Honey Potato here is unmatched. It’s exactly the authentic heat I’ve been craving. Rapid delivery too!"</p>
+                        <h4 class="font-bold text-xs text-text-light uppercase tracking-widest">- Amit R.</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. MENU PAGE -->
+        <div id="screen-menu" class="screen">
+            <!-- Sticky Header -->
+            <div class="sticky top-0 bg-background/95 backdrop-blur z-20 pt-6 pb-2 px-4 shadow-sm">
+                <!-- Search Filter Row -->
+                <div class="flex gap-3 mb-4">
+                    <div class="relative flex-grow">
+                        <span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-text-light">search</span>
+                        <input type="text" placeholder="Search menu..." class="w-full bg-surface-light text-sm rounded-2xl py-3 pl-12 pr-4 border-none focus:ring-2 focus:ring-primary outline-none" onkeyup="searchMenu(this.value)" />
+                    </div>
+                    <button id="filter-btn" class="bg-surface w-12 rounded-2xl flex items-center justify-center text-primary shadow-sm hover:opacity-80 relative" onclick="openFilterPanel()">
+                        <span class="material-symbols-outlined font-bold">tune</span>
+                        <span id="filter-active-dot" class="hidden absolute top-1.5 right-1.5 w-2 h-2 bg-primary rounded-full"></span>
+                    </button>
+                </div>
+                
+                <!-- Category Switches -->
+                <div class="flex items-center justify-between mb-4 px-1">
+                    <div class="flex items-center gap-2 cursor-pointer" onclick="toggleVegFilter()">
+                        <div id="veg-toggle" class="w-10 h-5 bg-gray-300 rounded-full relative transition-colors duration-300">
+                            <div id="veg-toggle-knob" class="w-4 h-4 bg-white rounded-full absolute left-0.5 top-0.5 transition-transform duration-300 shadow"></div>
+                        </div>
+                        <span id="veg-toggle-label" class="font-bold text-xs uppercase text-text-light">Vegetarian Only</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <button id="sort-newest-btn" class="bg-primary text-white px-3 py-1 rounded text-xs font-bold shadow-sm active:scale-95 transition-transform" onclick="setSortOrder('newest')">Newest</button>
+                        <button id="sort-popular-btn" class="bg-surface px-3 py-1 rounded text-text-brown text-xs font-bold whitespace-nowrap active:scale-95 transition-transform" onclick="setSortOrder('popular')">Popular</button>
+                    </div>
+                </div>
+
+                <!-- Horiz Categories Map -->
+                <div class="flex gap-2 overflow-x-auto no-scrollbar pb-2" id="menu-categories-pills">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- List Content -->
+            <div class="px-4 pb-24 space-y-6 pt-2" id="menu-list">
+                <!-- Populated by JS -->
+            </div>
+            
+        </div>
+
+        <!-- 4. CART & CHECKOUT PAGE -->
+        <div id="screen-cart" class="screen bg-surface-light min-h-screen pb-[120px]">
+            <!-- Header -->
+            <div class="flex items-center px-4 pt-6 pb-4 bg-background">
+                <span class="material-symbols-outlined text-primary text-xl cursor-pointer" onclick="navigate('screen-menu')">arrow_back</span>
+                <h1 class="flex-grow text-center text-2xl font-serif font-bold text-secondary mr-5">Your Order</h1>
+            </div>
+
+            <div class="p-4 space-y-4">
+                <!-- Delivery Info Card -->
+                <div class="bg-[#FFEFE2] rounded-2xl p-4 flex items-center justify-between shadow-sm">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white">
+                            <span class="material-symbols-outlined text-xl">two_wheeler</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-sm">Delivery to Home</h3>
+                            <p class="text-xs text-text-light truncate w-40">12B Baker Street, Central...</p>
+                        </div>
+                    </div>
+                    <button class="font-bold text-primary text-sm uppercase">Edit</button>
+                </div>
+
+                <h3 class="font-serif font-bold text-xl text-text-main pt-2">Cart Summary</h3>
+                <!-- Cart Items -->
+                <div class="space-y-3" id="checkout-cart-items">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Promo -->
+                <div class="bg-[#FFEFE2] rounded-2xl p-4 shadow-sm flex gap-2">
+                    <div class="relative flex-grow">
+                        <span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-text-light text-sm">local_offer</span>
+                        <input type="text" placeholder="Promo code" class="w-full bg-white text-sm rounded-xl py-3 pl-9 pr-3 border-none outline-none" />
+                    </div>
+                    <button class="bg-secondary text-text-main font-bold px-4 py-2 rounded-xl text-sm" onclick="alert('Promo code applied successfully!')">APPLY</button>
+                </div>
+
+                <!-- Payment Method -->
+                 <h3 class="font-serif font-bold text-xl text-text-main pt-2">Payment</h3>
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-red-50 border-2 border-primary rounded-2xl p-3 flex flex-col items-center justify-center gap-2 cursor-pointer shadow-sm" onclick="alert('Selected Digital Payment (UPI/Cards)')">
+                        <span class="material-symbols-outlined text-primary">credit_card</span>
+                        <span class="font-bold text-xs">UPI / CARDS</span>
+                    </div>
+                    <div class="bg-white rounded-2xl p-3 flex flex-col items-center justify-center gap-2 cursor-pointer shadow-sm" onclick="alert('Selected Cash on Delivery')">
+                        <span class="material-symbols-outlined text-text-light">payments</span>
+                        <span class="font-bold text-xs text-text-light">CASH</span>
+                    </div>
+                </div>
+
+                <!-- Price Breakdown -->
+                <div class="bg-white rounded-2xl p-5 shadow-sm space-y-3 mt-4">
+                    <div class="flex justify-between text-sm"><span class="text-text-light">Item Total</span><span class="font-bold" id="chk-subtotal">₹0.00</span></div>
+                    <div class="flex justify-between text-sm"><span class="text-text-light">Taxes (5%)</span><span class="font-bold" id="chk-taxes">₹0.00</span></div>
+                    <div class="flex justify-between text-sm"><span class="text-text-light">Delivery Fee</span><span class="font-bold text-secondary">FREE</span></div>
+                    <hr class="border-gray-200 border-dashed my-2 border-[1.5px]"/>
+                    <div class="flex justify-between items-center"><span class="font-bold">Grand Total</span><span class="font-serif font-bold text-2xl text-primary" id="chk-total">₹0.00</span></div>
+                </div>
+            </div>
+
+            <!-- Fixed Bottom Action Checkout Bar -->
+            <div class="fixed bottom-0 left-0 right-0 max-w-[480px] mx-auto bg-white p-4 shadow-[0_-10px_20px_rgba(0,0,0,0.05)] z-40 rounded-t-3xl flex items-center justify-between gap-4 border-t border-gray-100">
+                <div class="flex flex-col">
+                    <span class="text-xs font-bold text-text-light">Subtotal</span>
+                    <span class="font-bold text-lg" id="bottom-chk-total">₹0.00</span>
+                </div>
+                <button class="bg-primary hover:bg-primary/90 text-white font-bold py-4 px-6 rounded-2xl flex-grow flex items-center justify-between" onclick="placeOrder()">
+                    <span>Place Order</span>
+                    <span class="material-symbols-outlined">arrow_forward</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 5. ORDER TRACKING -->
+        <div id="screen-tracking" class="screen bg-surface-light min-h-screen">
+            <!-- Header -->
+            <div class="flex items-center justify-between px-4 pt-6 pb-2">
+                <div class="flex items-center gap-1">
+                    <span class="material-symbols-outlined text-primary filled text-lg">location_on</span>
+                    <span class="font-bold text-xs text-text-main" id="trk-location">Central District</span>
+                </div>
+                <h1 class="text-xl font-serif italic font-bold text-secondary">Half Fried</h1>
+            </div>
+
+            <!-- Status -->
+            <div class="text-center pt-2 pb-6 relative z-10">
+                <p class="text-[10px] font-bold text-text-light tracking-widest uppercase">Estimated Arrival</p>
+                <div class="font-serif text-5xl font-bold text-primary tracking-tighter mt-1 mb-1">
+                    25<span class="text-2xl italic font-serif text-primary">mins</span>
+                </div>
+                <p class="text-xs font-bold text-text-brown">Coming from Central District</p>
+            </div>
+
+            <!-- Map View Placeholder -->
+            <div class="relative w-full h-48 bg-[#EFE9E5] -mt-10 pt-10 px-4">
+                <div class="w-full h-full bg-surface-light/50 border border-white/40 rounded-2xl flex items-center justify-center overflow-hidden relative shadow-inner">
+                   <div class="w-full h-full opacity-60 flex items-center justify-center text-text-light text-xs font-bold" style="background-image: radial-gradient(#d4c4b7 1px, transparent 1px); background-size: 20px 20px;">[MAP SIMULATION]</div>
+                   
+                   <div class="absolute left-1/4 top-1/2 w-8 h-8 bg-green-500 rounded-full border-2 border-white flex items-center justify-center shadow-lg"><span class="material-symbols-outlined text-white text-sm">home</span></div>
+                   <div class="absolute right-1/4 bottom-1/4 w-8 h-8 bg-primary rounded-full border-2 border-white flex items-center justify-center shadow-lg"><span class="material-symbols-outlined text-white text-sm">two_wheeler</span></div>
+                </div>
+
+                <!-- Driver Card Floating -->
+                <div class="absolute -bottom-10 left-4 right-4 bg-white rounded-2xl p-3 shadow-floating flex items-center justify-between border border-gray-100">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 bg-gray-200 rounded-full overflow-hidden">
+                           <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_Rz-5G_iS1ZpBvT_fD_uYvYI9pX2t8I99n84UvV9f0vQYxH3Oq31xGfN_gT-v3nQd_gQv2Vp9k3_N_J919x9rK6z_oD-_Q6Nf7N_S0V4G7Q8y0N9w6R0rT2yQ1S0S7H0c5i9n_B9z5R7t2K4R1Q5_Q=s512-c" class="w-full h-full object-cover"/>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm">Raj Kumar</h4>
+                            <div class="flex items-center gap-1 text-[10px] font-bold text-secondary">
+                                <span class="material-symbols-outlined filled text-[10px]">star</span> 4.8
+                            </div>
+                        </div>
+                    </div>
+                    <button class="bg-primary text-white w-10 h-10 rounded-full flex items-center justify-center shadow-md" onclick="alert('Calling Delivery Partner...')">
+                        <span class="material-symbols-outlined text-sm">call</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Timeline -->
+            <div class="pt-16 px-6 pb-6">
+                <!-- Step 1 -->
+                <div class="flex gap-4 mb-6">
+                    <div class="flex flex-col items-center">
+                        <div class="w-3 h-3 bg-primary rounded-full"></div>
+                        <div class="w-0.5 h-10 bg-primary/20"></div>
+                    </div>
+                    <div class="-mt-1">
+                        <h4 class="font-bold text-sm text-text-main line-through opacity-70">Order Placed</h4>
+                        <p class="text-xs text-text-light">12:30 PM</p>
+                    </div>
+                </div>
+                <!-- Step 2 -->
+                <div class="flex gap-4 mb-6">
+                    <div class="flex flex-col items-center">
+                        <div class="w-3 h-3 bg-primary rounded-full"></div>
+                        <div class="w-0.5 h-10 bg-primary/20"></div>
+                    </div>
+                    <div class="-mt-1">
+                        <h4 class="font-bold text-sm text-text-main line-through opacity-70">Preparing</h4>
+                        <p class="text-xs text-text-light">12:35 PM</p>
+                    </div>
+                </div>
+                <!-- Step 3 Active -->
+                <div class="flex gap-4 mb-6">
+                    <div class="flex flex-col items-center">
+                        <div class="w-4 h-4 rounded-full border-4 border-primary bg-white relative z-10 shadow-sm -ml-[2px]"></div>
+                        <div class="w-0.5 h-10 bg-gray-200"></div>
+                    </div>
+                    <div class="-mt-1 z-10">
+                        <h4 class="font-bold text-sm text-primary">Out for Delivery</h4>
+                        <p class="text-xs text-text-light">Arriving in 25 mins</p>
+                    </div>
+                </div>
+                 <!-- Step 4 -->
+                <div class="flex gap-4">
+                    <div class="flex flex-col items-center">
+                        <div class="w-3 h-3 bg-gray-300 rounded-full"></div>
+                    </div>
+                    <div class="-mt-1">
+                        <h4 class="font-bold text-sm text-gray-400">Delivered</h4>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Summary card -->
+             <div class="px-4 pb-8">
+                 <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
+                     <div class="flex justify-between items-center mb-3">
+                         <h4 class="font-serif font-bold text-lg">Order #104A</h4>
+                         <a href="#" class="text-primary font-bold text-xs hover:underline" onclick="alert('Downloading receipt PDF...')">VIEW RECEIPT</a>
+                     </div>
+                     <div class="bg-surface-light rounded-xl p-3 flex gap-3 mb-3">
+                         <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center text-xl">🍜</div>
+                         <div class="flex-grow">
+                             <h5 class="font-bold text-sm">Imperial Spring Rolls</h5>
+                             <p class="text-xs text-text-light">Thin Egg Noodles</p>
+                         </div>
+                         <span class="font-bold text-sm text-primary">₹340</span>
+                     </div>
+                     <div class="flex justify-between items-center pt-2 border-t border-gray-100">
+                         <a href="#" class="text-xs font-bold text-text-light underline" onclick="alert('Opening customer support chat')">Need Help?</a>
+                         <span class="font-serif font-bold text-xl text-primary">₹340.00</span>
+                     </div>
+                 </div>
+             </div>
+        </div>
+
+        <!-- 6. MY ACCOUNT PAGE -->
+        <div id="screen-account" class="screen bg-surface-light min-h-screen">
+             <!-- Header -->
+             <div class="flex items-center justify-between px-4 pt-6 pb-6 bg-background rounded-b-3xl shadow-sm relative z-10">
+                <div class="flex items-center gap-1">
+                    <span class="material-symbols-outlined text-primary filled text-lg">location_on</span>
+                    <span class="font-bold text-xs text-text-main" id="acc-location">Central District</span>
+                </div>
+                <h1 class="text-xl font-serif italic font-bold text-secondary">Half Fried</h1>
+            </div>
+
+            <div class="px-4 pt-4 pb-8 space-y-5 -mt-4 relative z-20">
+                
+                <!-- Profile -->
+                <div class="flex flex-col items-center">
+                    <div class="w-20 h-20 bg-gray-200 rounded-full border-4 border-white shadow-md relative mt-4">
+                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtjl_VKsOSX1nO5AMomDm7v9-PZYHzTnLmyqgMovNNkLMV8QO1SQ6J6CKEd1HbHiX6zCxtr9yVOgsG6BtmlpGIvxPVO_90Yw0NHax2ZzfE8vXREERFPu4uQp1elJTciQGydNgOELcxbsRl-16nCRu3WIMdK5XDlGJ9e56U6k3Nd7o_GstlxwixVvFY7aiTzrP5gfhIZxVzUv4eP2A_dTTsI8fFs9VEU4ugLSb7AdFY3zHGWKl7iRDcfMoreNMb-MJEYNIniBEhVKQ" class="w-full h-full object-cover rounded-full" />
+                        <div class="absolute -bottom-2 -right-2 w-8 h-8 bg-primary rounded-full border-2 border-white flex items-center justify-center cursor-pointer shadow-sm" onclick="alert('Edit profile picture option selected.')">
+                            <span class="material-symbols-outlined text-white text-xs">edit</span>
+                        </div>
+                    </div>
+                    <h2 class="font-serif font-bold text-2xl mt-4 text-text-brown">Master Chen</h2>
+                    <p class="text-sm font-bold text-text-light">+91 98765 43210</p>
+                </div>
+
+                <!-- Rewards -->
+                <div class="bg-primary rounded-2xl p-5 text-white shadow-floating relative overflow-hidden">
+                    <div class="absolute -right-10 -bottom-10 w-32 h-32 bg-white/10 rounded-full pointer-events-none"></div>
+                    <div class="flex items-center gap-2 mb-2">
+                        <h4 class="text-[10px] font-bold uppercase tracking-widest text-white/80">IMPERIAL DYNASTY REWARDS</h4>
+                        <span class="material-symbols-outlined text-secondary filled text-sm">emoji_events</span>
+                    </div>
+                    <div class="text-4xl font-bold font-serif mb-4 shadow-sm text-white drop-shadow-md">2,450</div>
+                    
+                    <div class="w-full bg-black/20 h-2 rounded-full overflow-hidden mb-4">
+                        <div class="bg-secondary w-[70%] h-full"></div>
+                    </div>
+                    
+                    <button class="bg-secondary w-full text-black font-bold py-3 rounded-full flex justify-center items-center gap-2 mt-2" onclick="alert('Navigating to full rewards portal...')">
+                        View Rewards <span class="material-symbols-outlined">arrow_forward</span>
+                    </button>
+                </div>
+
+                <!-- Last Order Quick Action -->
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center justify-between">
+                    <div>
+                        <div class="text-[10px] font-bold uppercase text-text-light tracking-wide mb-1">LAST ORDER</div>
+                        <h4 class="font-bold text-sm text-text-main line-clamp-1">Classic Chili Chicken</h4>
+                        <p class="text-xs text-text-light mt-0.5">Yest, 7:30 PM • ₹420</p>
+                    </div>
+                    <button class="bg-surface text-primary w-12 h-12 rounded-xl flex items-center justify-center" onclick="addSimpleToCart('dc5'); navigate('screen-cart')">
+                        <span class="material-symbols-outlined font-bold">refresh</span>
+                    </button>
+                </div>
+
+                <!-- Menu Settings List -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                    <div class="flex items-center p-4 border-b border-gray-100 cursor-pointer hover:bg-gray-50 active:bg-gray-100 transition-colors" onclick="navigate('screen-history')">
+                        <div class="w-10 h-10 bg-red-50 rounded-xl flex items-center justify-center mr-4">
+                            <span class="material-symbols-outlined text-primary">history</span>
+                        </div>
+                        <span class="font-bold text-sm flex-grow">Order History</span>
+                        <span class="material-symbols-outlined text-text-light">chevron_right</span>
+                    </div>
+                    <div class="flex items-center p-4 border-b border-gray-100 cursor-pointer hover:bg-gray-50 active:bg-gray-100 transition-colors" onclick="navigate('screen-addresses')">
+                        <div class="w-10 h-10 bg-red-50 rounded-xl flex items-center justify-center mr-4">
+                            <span class="material-symbols-outlined text-primary">home_pin</span>
+                        </div>
+                        <span class="font-bold text-sm flex-grow">Saved Addresses</span>
+                        <span class="material-symbols-outlined text-text-light">chevron_right</span>
+                    </div>
+                    <div class="flex items-center p-4 border-b border-gray-100 cursor-pointer hover:bg-gray-50 active:bg-gray-100 transition-colors" onclick="navigate('screen-payments')">
+                        <div class="w-10 h-10 bg-red-50 rounded-xl flex items-center justify-center mr-4">
+                            <span class="material-symbols-outlined text-primary">account_balance_wallet</span>
+                        </div>
+                        <span class="font-bold text-sm flex-grow">Payment Methods</span>
+                        <span class="material-symbols-outlined text-text-light">chevron_right</span>
+                    </div>
+                    <div class="flex items-center p-4 border-b border-gray-100 cursor-pointer hover:bg-gray-50 active:bg-gray-100 transition-colors" onclick="navigate('screen-support')">
+                        <div class="w-10 h-10 bg-red-50 rounded-xl flex items-center justify-center mr-4">
+                            <span class="material-symbols-outlined text-primary">support_agent</span>
+                        </div>
+                        <span class="font-bold text-sm flex-grow">Help & Support</span>
+                        <span class="material-symbols-outlined text-text-light">chevron_right</span>
+                    </div>
+                    <div class="flex items-center p-4 cursor-pointer hover:bg-gray-50 active:bg-gray-100 transition-colors" onclick="navigate('screen-about')">
+                        <div class="w-10 h-10 bg-red-50 rounded-xl flex items-center justify-center mr-4">
+                            <span class="material-symbols-outlined text-primary">info</span>
+                        </div>
+                        <span class="font-bold text-sm flex-grow">About Us</span>
+                        <span class="material-symbols-outlined text-text-light">chevron_right</span>
+                    </div>
+                </div>
+
+                <div class="pt-4 pb-8 text-center text-xs text-text-light font-bold">
+                    v2.4.1 — HERITAGE IN EVERY BYTE
+                </div>
+
+                <!-- Log Out Button -->
+                <button class="w-full border-2 border-primary/20 text-primary py-4 rounded-full font-bold text-sm flex items-center justify-center gap-2 bg-white" onclick="alert('Logged out')">
+                    <span class="material-symbols-outlined">logout</span> Log Out
+                </button>
+            </div>
+        </div>
+
+        <!-- 7. ORDER HISTORY SCREEN -->
+        <div id="screen-history" class="screen bg-surface-light min-h-screen pb-24">
+            <div class="flex items-center px-4 pt-6 pb-4 bg-background shadow-sm sticky top-0 z-20">
+                <span class="material-symbols-outlined text-primary text-xl cursor-pointer" onclick="navigate('screen-account')">arrow_back</span>
+                <h1 class="flex-grow text-center text-xl font-serif font-bold text-text-brown mr-5">Order History</h1>
+            </div>
+            <div class="p-4 space-y-4">
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4">
+                    <div class="flex justify-between items-start mb-3">
+                        <div>
+                            <h4 class="font-bold text-sm text-text-main leading-tight">Order #104A</h4>
+                            <span class="text-xs text-text-light">Yesterday, 7:30 PM • 3 Items</span>
+                        </div>
+                        <span class="bg-green-100 text-success text-[10px] font-bold px-2 py-1 rounded-lg uppercase tracking-wide">Delivered</span>
+                    </div>
+                    <p class="text-xs text-text-light mb-3">Classic Chili Chicken (1), Veg Hakka Noodles (2)</p>
+                    <div class="flex justify-between items-center pt-3 border-t border-gray-100">
+                        <span class="font-bold text-primary">₹760.00</span>
+                        <button class="bg-surface text-primary py-1.5 px-4 rounded-xl text-xs font-bold flex items-center justify-center gap-1 active:scale-95" onclick="navigate('screen-menu')">
+                            <span class="material-symbols-outlined text-[14px]">refresh</span> Reorder
+                        </button>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4">
+                    <div class="flex justify-between items-start mb-3">
+                        <div>
+                            <h4 class="font-bold text-sm text-text-main leading-tight">Order #092B</h4>
+                            <span class="text-xs text-text-light">12 Feb 2024 • 1 Item</span>
+                        </div>
+                        <span class="bg-green-100 text-success text-[10px] font-bold px-2 py-1 rounded-lg uppercase tracking-wide">Delivered</span>
+                    </div>
+                    <p class="text-xs text-text-light mb-3">Mighty Burger Combo</p>
+                    <div class="flex justify-between items-center pt-3 border-t border-gray-100">
+                        <span class="font-bold text-primary">₹340.00</span>
+                        <button class="bg-surface text-primary py-1.5 px-4 rounded-xl text-xs font-bold flex items-center justify-center gap-1 active:scale-95" onclick="navigate('screen-menu')">
+                            <span class="material-symbols-outlined text-[14px]">refresh</span> Reorder
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 8. SAVED ADDRESSES SCREEN -->
+        <div id="screen-addresses" class="screen bg-surface-light min-h-screen pb-24 relative">
+            <div class="flex items-center px-4 pt-6 pb-4 bg-background shadow-sm sticky top-0 z-20">
+                <span class="material-symbols-outlined text-primary text-xl cursor-pointer" onclick="navigate('screen-account')">arrow_back</span>
+                <h1 class="flex-grow text-center text-xl font-serif font-bold text-text-brown mr-5">Addresses</h1>
+            </div>
+            <div class="p-4 space-y-4">
+                <div class="bg-white rounded-2xl shadow-sm border-2 border-primary p-4 relative">
+                    <span class="absolute top-4 right-4 material-symbols-outlined text-primary text-lg">check_circle</span>
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="material-symbols-outlined text-text-light text-sm">home</span>
+                        <h4 class="font-bold text-sm text-text-main leading-tight">Home</h4>
+                    </div>
+                    <p class="text-xs text-text-light">B-204, Garden Estates, Link Road, Mumbai, Maharashtra 400058</p>
+                    <div class="flex gap-4 mt-3 pt-3 border-t border-gray-50">
+                        <span class="text-xs font-bold text-primary cursor-pointer" onclick="alert('Edit address')">EDIT</span>
+                        <span class="text-xs font-bold text-text-light cursor-pointer" onclick="alert('Delete address')">DELETE</span>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="material-symbols-outlined text-text-light text-sm">work</span>
+                        <h4 class="font-bold text-sm text-text-main leading-tight">Office</h4>
+                    </div>
+                    <p class="text-xs text-text-light">Floor 9, Tech Park One, Andheri East, Mumbai, Maharashtra 400072</p>
+                    <div class="flex gap-4 mt-3 pt-3 border-t border-gray-50">
+                        <span class="text-xs font-bold text-primary cursor-pointer" onclick="alert('Edit address')">EDIT</span>
+                        <span class="text-xs font-bold text-text-light cursor-pointer" onclick="alert('Delete address')">DELETE</span>
+                    </div>
+                </div>
+            </div>
+            <button class="absolute bottom-24 right-4 bg-primary text-white w-14 h-14 rounded-full flex items-center justify-center shadow-[0_4px_20px_rgba(166,31,31,0.4)] active:scale-95" onclick="alert('Opening new address map...')">
+                <span class="material-symbols-outlined text-2xl">add</span>
+            </button>
+        </div>
+
+        <!-- 9. PAYMENT METHODS SCREEN -->
+        <div id="screen-payments" class="screen bg-surface-light min-h-screen pb-24">
+            <div class="flex items-center px-4 pt-6 pb-4 bg-background shadow-sm sticky top-0 z-20">
+                <span class="material-symbols-outlined text-primary text-xl cursor-pointer" onclick="navigate('screen-account')">arrow_back</span>
+                <h1 class="flex-grow text-center text-xl font-serif font-bold text-text-brown mr-5">Payments</h1>
+            </div>
+            <div class="p-4 space-y-4">
+                <h3 class="font-bold text-sm text-text-main mb-2">Saved Cards</h3>
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 flex items-center gap-4">
+                    <div class="w-12 h-8 bg-gray-100 rounded flex items-center justify-center font-bold text-indigo-800 text-[10px] italic">VISA</div>
+                    <div class="flex-grow">
+                        <h4 class="font-bold text-sm text-text-main leading-tight">HDFC Bank Credit Card</h4>
+                        <p class="text-xs text-text-light mt-0.5">**** **** **** 4892</p>
+                    </div>
+                    <span class="material-symbols-outlined text-text-light cursor-pointer text-lg">delete</span>
+                </div>
+                
+                <h3 class="font-bold text-sm text-text-main mt-6 mb-2">UPI & Wallets</h3>
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 flex items-center gap-4">
+                    <div class="w-10 h-10 bg-green-50 rounded-full flex items-center justify-center text-green-600">
+                        <span class="material-symbols-outlined text-lg">account_balance_wallet</span>
+                    </div>
+                    <div class="flex-grow">
+                        <h4 class="font-bold text-sm text-text-main leading-tight">Google Pay</h4>
+                        <p class="text-xs text-text-light mt-0.5">radha@okaxis</p>
+                    </div>
+                    <span class="text-xs font-bold text-primary">LINKED</span>
+                </div>
+                
+                <button class="w-full bg-surface text-primary border border-primary/20 py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 mt-4" onclick="alert('Add card flow...')">
+                    <span class="material-symbols-outlined text-[18px]">add_card</span> Add New Payment Method
+                </button>
+            </div>
+        </div>
+
+        <!-- 10. HELP & SUPPORT SCREEN -->
+        <div id="screen-support" class="screen bg-surface-light min-h-screen pb-24">
+            <div class="flex items-center px-4 pt-6 pb-4 bg-background shadow-sm sticky top-0 z-20">
+                <span class="material-symbols-outlined text-primary text-xl cursor-pointer" onclick="navigate('screen-account')">arrow_back</span>
+                <h1 class="flex-grow text-center text-xl font-serif font-bold text-text-brown mr-5">Support</h1>
+            </div>
+            <div class="p-4 space-y-4">
+                <div class="bg-primary text-white p-6 rounded-2xl text-center shadow-floating">
+                    <span class="material-symbols-outlined text-4xl mb-2">support_agent</span>
+                    <h2 class="font-serif font-bold text-xl mb-1">How can we help?</h2>
+                    <p class="text-xs opacity-80">Our support team is available 10AM to 11PM</p>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-3 mt-4">
+                    <div class="bg-white p-4 rounded-2xl shadow-sm flex flex-col items-center justify-center gap-2 cursor-pointer border border-gray-100" onclick="alert('Calling support...')">
+                        <div class="w-12 h-12 bg-red-50 text-primary rounded-full flex items-center justify-center">
+                            <span class="material-symbols-outlined">call</span>
+                        </div>
+                        <span class="font-bold text-xs text-text-main">Call Us</span>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl shadow-sm flex flex-col items-center justify-center gap-2 cursor-pointer border border-gray-100" onclick="alert('Opening chat...')">
+                        <div class="w-12 h-12 bg-red-50 text-primary rounded-full flex items-center justify-center">
+                            <span class="material-symbols-outlined">chat</span>
+                        </div>
+                        <span class="font-bold text-xs text-text-main">Live Chat</span>
+                    </div>
+                </div>
+
+                <h3 class="font-bold text-sm text-text-main mt-6 mb-2">Frequently Asked Questions</h3>
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 divide-y divide-gray-100">
+                    <div class="p-4 cursor-pointer" onclick="this.lastElementChild.classList.toggle('hidden');">
+                        <div class="flex justify-between items-center">
+                            <h4 class="font-bold text-xs text-text-main">Where is my order?</h4>
+                            <span class="material-symbols-outlined text-text-light text-sm">expand_more</span>
+                        </div>
+                        <p class="text-xs text-text-light mt-2 hidden">You can track your active orders by clicking the "Orders" tab in the bottom menu.</p>
+                    </div>
+                    <div class="p-4 cursor-pointer" onclick="this.lastElementChild.classList.toggle('hidden');">
+                        <div class="flex justify-between items-center">
+                            <h4 class="font-bold text-xs text-text-main">How do I cancel my order?</h4>
+                            <span class="material-symbols-outlined text-text-light text-sm">expand_more</span>
+                        </div>
+                        <p class="text-xs text-text-light mt-2 hidden">Orders can only be cancelled within 60 seconds of placing them. Go to Orders > Cancel.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 11. ABOUT US SCREEN -->
+        <div id="screen-about" class="screen bg-background min-h-screen pb-24">
+            <div class="flex items-center px-4 pt-6 pb-4 bg-background sticky top-0 z-20">
+                <span class="material-symbols-outlined text-primary text-xl cursor-pointer" onclick="navigate('screen-account')">arrow_back</span>
+                <h1 class="flex-grow text-center text-xl font-serif font-bold text-text-brown mr-5">About Us</h1>
+            </div>
+            <div class="flex flex-col items-center p-6 text-center">
+                <div class="w-24 h-24 bg-surface rounded-full flex items-center justify-center mb-6 shadow-sm border-4 border-white">
+                    <span class="font-serif font-bold text-3xl text-primary leading-none">HF</span>
+                </div>
+                <h2 class="font-serif font-bold text-3xl text-primary mb-2">Half Fried</h2>
+                <p class="text-sm font-bold text-secondary uppercase tracking-widest mb-6">Crispy. Spicy. Yours.</p>
+                
+                <p class="text-sm text-text-light leading-relaxed mb-6">
+                    What started as a small cart selling steaming hot momos and crispy fries has evolved into a movement. At Half Fried, we believe every bite should be an experience. We don't just fry food; we fuse flavors.
+                </p>
+                
+                <div class="w-full bg-surface-light rounded-2xl p-4 flex justify-between items-center text-left mt-4 border border-surface shadow-sm">
+                    <div>
+                        <h4 class="font-bold text-sm text-text-main">App Version</h4>
+                        <p class="text-xs text-text-light">v2.4.0 (Build 408)</p>
+                    </div>
+                    <span class="bg-white px-3 py-1 rounded text-xs font-bold text-primary shadow-sm border border-gray-100">UP TO DATE</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- CATEGORIES MODAL (FULL SCREEN) -->
+        <div id="categories-modal" class="fixed inset-0 bg-background z-[60] flex flex-col hidden transition-opacity">
+            <div class="flex items-center px-4 pt-6 pb-4 bg-white shadow-sm shrink-0">
+                <span class="material-symbols-outlined text-primary text-xl cursor-pointer active:scale-90" onclick="closeCategoriesModal()">close</span>
+                <h1 class="flex-grow text-center text-xl font-serif font-bold text-text-brown mr-5">Explore Menu</h1>
+            </div>
+            <div class="px-4 pt-4 pb-32 flex-grow overflow-y-auto grid grid-cols-2 gap-3 content-start" id="categories-modal-grid">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+
+        <!-- ADVANCED FILTER PANEL (BOTTOM SHEET) -->
+        <div id="filter-panel" class="fixed inset-0 z-[65] flex flex-col justify-end hidden">
+            <div class="absolute inset-0 bg-black/50" onclick="closeFilterPanel()"></div>
+            <div class="bg-white rounded-t-3xl p-5 relative z-10 w-full max-w-[480px] mx-auto shadow-[0_-20px_40px_rgba(0,0,0,0.15)]">
+                <div class="flex items-center justify-between mb-5">
+                    <h2 class="font-serif font-bold text-xl text-text-brown">Filters</h2>
+                    <div class="flex gap-3">
+                        <button class="text-xs font-bold text-text-light underline" onclick="resetFilters()">Reset</button>
+                        <span class="material-symbols-outlined text-text-light bg-gray-100 rounded-full cursor-pointer p-1" onclick="closeFilterPanel()">close</span>
+                    </div>
+                </div>
+
+                <!-- Veg / Non-Veg -->
+                <h3 class="font-bold text-sm text-text-main mb-3">Diet Preference</h3>
+                <div class="grid grid-cols-2 gap-3 mb-5">
+                    <div id="fpanel-veg" class="border rounded-2xl p-3 flex items-center gap-2 cursor-pointer transition-all" onclick="setFoodTypeFilter('veg')">
+                        <div class="w-5 h-5 border-2 border-success rounded flex items-center justify-center shrink-0">
+                            <div class="w-2.5 h-2.5 bg-success rounded-full"></div>
+                        </div>
+                        <span class="text-sm font-bold text-text-main">Veg Only</span>
+                    </div>
+                    <div id="fpanel-nonveg" class="border rounded-2xl p-3 flex items-center gap-2 cursor-pointer transition-all" onclick="setFoodTypeFilter('nonveg')">
+                        <div class="w-5 h-5 border-2 border-primary rounded flex items-center justify-center shrink-0">
+                            <div class="w-2.5 h-2.5 bg-primary rounded-full"></div>
+                        </div>
+                        <span class="text-sm font-bold text-text-main">Non-Veg</span>
+                    </div>
+                </div>
+
+                <!-- Sort Order -->
+                <h3 class="font-bold text-sm text-text-main mb-3">Sort By</h3>
+                <div class="grid grid-cols-3 gap-2 mb-6">
+                    <div id="fpanel-newest" class="border-2 border-primary bg-red-50 rounded-2xl p-3 flex flex-col items-center gap-1 cursor-pointer transition-all text-center" onclick="setFPanelSort('newest')">
+                        <span class="material-symbols-outlined text-primary text-lg">schedule</span>
+                        <span class="text-xs font-bold text-primary">Newest</span>
+                    </div>
+                    <div id="fpanel-popular" class="border border-gray-100 rounded-2xl p-3 flex flex-col items-center gap-1 cursor-pointer transition-all text-center" onclick="setFPanelSort('popular')">
+                        <span class="material-symbols-outlined text-text-light text-lg">trending_up</span>
+                        <span class="text-xs font-bold text-text-light">Popular</span>
+                    </div>
+                    <div id="fpanel-priceasc" class="border border-gray-100 rounded-2xl p-3 flex flex-col items-center gap-1 cursor-pointer transition-all text-center" onclick="setFPanelSort('priceasc')">
+                        <span class="material-symbols-outlined text-text-light text-lg">arrow_upward</span>
+                        <span class="text-xs font-bold text-text-light">Price ↑</span>
+                    </div>
+                </div>
+
+                <button class="w-full bg-primary text-white font-bold py-4 rounded-2xl shadow-[0_8px_15px_rgba(166,31,31,0.2)] active:scale-95 transition-transform" onclick="applyFilters()">
+                    Apply Filters
+                </button>
+            </div>
+        </div>
+
+        <!-- CUSTOMIZATION BOTTOM SHEET (VARIANTS/ADDONS) -->
+        <div id="customization-modal" class="fixed inset-0 z-[60] flex flex-col justify-end hidden">
+            <div class="absolute inset-0 bg-black/60 transition-opacity" onclick="closeCustomization()"></div>
+            <div class="bg-white rounded-t-3xl p-5 relative z-10 max-h-[85vh] overflow-y-auto w-full max-w-[480px] mx-auto shadow-[0_-20px_40px_rgba(0,0,0,0.2)]">
+                <div class="flex justify-between items-start mb-4">
+                    <div>
+                        <h2 class="font-serif font-bold text-xl text-text-brown" id="modal-item-name">Item Name</h2>
+                        <span class="text-sm font-bold text-primary" id="modal-item-price"></span>
+                    </div>
+                    <span class="material-symbols-outlined text-text-light bg-gray-100 rounded-full cursor-pointer p-1 active:scale-95" onclick="closeCustomization()">close</span>
+                </div>
+                <p class="text-xs text-text-light mb-4" id="modal-item-desc"></p>
+                
+                <div id="modal-variants-section" class="mb-5 hidden">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-bold text-sm text-text-main">Select Size / Style</h3>
+                        <span class="bg-secondary text-text-main text-[8px] font-bold px-2 py-0.5 rounded uppercase uppercase">Required</span>
+                    </div>
+                    <div class="space-y-2 bg-surface-light p-2 rounded-2xl border border-gray-100" id="modal-variants-list"></div>
+                </div>
+
+                <div id="modal-addons-section" class="mb-5 hidden">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-bold text-sm text-text-main">Add Extras</h3>
+                        <span class="text-[10px] text-text-light font-bold">Optional</span>
+                    </div>
+                    <div class="space-y-2 bg-surface-light p-2 rounded-2xl border border-gray-100" id="modal-addons-list"></div>
+                </div>
+
+                <div class="flex gap-4 mt-6">
+                    <div class="flex items-center gap-4 bg-surface-light rounded-2xl px-4 border border-gray-100">
+                        <span class="material-symbols-outlined text-primary cursor-pointer active:scale-90" onclick="updateModalQty(-1)">remove</span>
+                        <span class="font-bold text-lg w-4 text-center" id="modal-qty">1</span>
+                        <span class="material-symbols-outlined text-primary cursor-pointer active:scale-90" onclick="updateModalQty(1)">add</span>
+                    </div>
+                    <button class="flex-grow bg-primary text-white font-bold py-4 rounded-2xl flex justify-between px-5 items-center shadow-[0_8px_15px_rgba(166,31,31,0.2)] active:scale-95 transition-transform" onclick="confirmCustomization()">
+                        <span>Add Item</span>
+                        <span id="modal-total-price">₹0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- GLOBAL STICKY CART BAR -->
+        <div id="global-cart-bar" class="fixed bottom-24 left-0 right-0 max-w-[480px] mx-auto px-4 z-40 transition-all duration-300 translate-y-40 opacity-0 pointer-events-none">
+            <div class="bg-primary hover:bg-primary/95 rounded-2xl flex items-center justify-between p-4 shadow-[0_10px_25px_rgba(166,31,31,0.4)] cursor-pointer backdrop-blur-md active:scale-[0.98] transition-transform" onclick="navigate('screen-cart')">
+                <div class="flex items-center gap-3">
+                    <div class="bg-white/20 px-3 py-1 rounded-lg text-white font-bold text-xs flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[14px]">shopping_bag</span>
+                        <span id="global-cart-count">1</span>
+                    </div>
+                    <div class="font-serif font-bold text-[15px] tracking-wide text-white">VIEW CART</div>
+                </div>
+                <div class="font-bold text-white text-lg flex items-center gap-1">
+                    <span id="global-cart-total">₹0</span>
+                    <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- FIXED BOTTOM NAVIGATION BAR -->
+        <nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 max-w-[480px] mx-auto bg-white rounded-t-3xl border-t border-gray-100 shadow-[0_-10px_30px_rgba(0,0,0,0.06)] flex justify-around items-center px-2 py-3 z-50">
+            <div class="flex flex-col items-center justify-center cursor-pointer nav-item active" data-target="screen-home" onclick="navigate('screen-home')">
+                <div class="nav-icon-wrapper transition-all duration-300">
+                    <span class="material-symbols-outlined">home</span>
+                </div>
+                <span class="text-[10px] font-bold mt-1 tracking-wide">Home</span>
+            </div>
+            
+            <div class="flex flex-col items-center justify-center cursor-pointer nav-item text-text-light" data-target="screen-menu" onclick="navigate('screen-menu')">
+                <div class="nav-icon-wrapper transition-all duration-300">
+                    <span class="material-symbols-outlined">restaurant_menu</span>
+                </div>
+                <span class="text-[10px] font-bold mt-1 tracking-wide">Menu</span>
+            </div>
+            
+            <div class="flex flex-col items-center justify-center cursor-pointer nav-item text-text-light" data-target="screen-tracking" onclick="navigate('screen-tracking')">
+                <div class="nav-icon-wrapper transition-all duration-300">
+                    <span class="material-symbols-outlined">local_shipping</span>
+                </div>
+                <span class="text-[10px] font-bold mt-1 tracking-wide">Orders</span>
+            </div>
+            
+            <div class="flex flex-col items-center justify-center cursor-pointer nav-item text-text-light" data-target="screen-account" onclick="navigate('screen-account')">
+                <div class="nav-icon-wrapper transition-all duration-300">
+                    <span class="material-symbols-outlined">person</span>
+                </div>
+                <span class="text-[10px] font-bold mt-1 tracking-wide">Account</span>
+            </div>
+        </nav>
+
+    </div>
+    </div>
+    </div><!-- end mobile -->
+
+    <!-- ============================================================ -->
+    <!-- DESKTOP APP (shown on large screens only) -->
+    <!-- ============================================================ -->
+    <div class="hidden lg:flex flex-col min-h-screen bg-[#FFF9F6]" id="desktop-app">
+
+        <!-- DESKTOP NAV -->
+        <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100 shadow-sm">
+            <div class="max-w-7xl mx-auto px-8 h-[64px] flex items-center justify-between">
+                <a class="font-serif font-bold text-xl text-primary tracking-tight cursor-pointer" onclick="dNav('d-home')">HALF FRIED</a>
+                <nav class="flex items-center gap-8 text-sm font-bold text-text-light">
+                    <a class="desktop-nav-link" onclick="dNav('d-home')" id="dnl-home">Home</a>
+                    <a class="desktop-nav-link" onclick="dNav('d-menu')" id="dnl-menu">Menu</a>
+                    <a class="desktop-nav-link" onclick="dNav('d-orders')" id="dnl-orders">Orders</a>
+                    <a class="desktop-nav-link" onclick="dNav('d-about')" id="dnl-about">About Us</a>
+                </nav>
+                <div class="flex items-center gap-4">
+                    <button id="d-login-trigger" class="text-sm font-bold text-text-light hover:text-primary transition-colors" onclick="dNav('d-login')">Login</button>
+                    <button id="d-profile-trigger" class="hidden flex items-center gap-2 bg-gray-50 border border-gray-200 px-4 py-2 rounded-full text-sm font-bold text-text-main shadow-sm hover:border-primary transition-colors" onclick="dNav('d-profile')">
+                        <span class="material-symbols-outlined text-[16px]">person</span> Account
+                    </button>
+                    <button class="flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-full text-sm font-bold shadow-sm hover:bg-primary/90 transition-colors" onclick="dNav('d-cart')">
+                        <span class="material-symbols-outlined text-[18px]">shopping_bag</span>
+                        Cart
+                        <span class="bg-white text-primary text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center" id="d-cart-badge">0</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- DESKTOP PAGES WRAPPER -->
+        <main class="flex-grow">
+
+            <!-- PAGE: HOME -->
+            <div id="d-home" class="d-page">
+                <!-- HERO -->
+                <section class="max-w-7xl mx-auto px-8 pt-20 pb-16 grid grid-cols-2 gap-16 items-center">
+                    <div>
+                        <span class="inline-block bg-secondary/20 text-secondary font-bold text-xs tracking-widest uppercase px-4 py-1.5 rounded-full mb-6">The Dynasty of Flavor</span>
+                        <h1 class="font-serif font-bold text-6xl leading-tight text-text-brown mb-4">
+                            Real Chinese.<br>
+                            <span class="text-primary">Real Taste.</span>
+                        </h1>
+                        <p class="text-text-light leading-relaxed mb-8 text-base max-w-md">Experience the heritage of the Middle Kingdom reimagined for the modern palate. Every dish is a brushstroke of culinary history.</p>
+                        <div class="flex gap-4">
+                            <button class="bg-primary text-white font-bold px-8 py-4 rounded-full shadow-[0_8px_20px_rgba(166,31,31,0.3)] hover:bg-primary/90 transition-all hover:-translate-y-0.5" onclick="dNav('d-menu')">Order Now</button>
+                            <button class="flex items-center gap-2 text-text-brown font-bold px-6 py-4 rounded-full border border-gray-200 hover:border-primary hover:text-primary transition-all" onclick="dNav('d-home')">
+                                <span class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-primary text-[16px] filled">play_arrow</span>
+                                </span>
+                                Our Story
+                            </button>
+                        </div>
+            
+                        <div class="mt-10 bg-white border-l-4 border-secondary rounded-xl p-4 shadow-sm max-w-sm">
+                            <p class="font-serif italic text-text-brown text-sm leading-relaxed">"The finest dim sum outside of Guangzhou."</p>
+                            <span class="text-xs font-bold text-text-light mt-1 block">— Culinary Times</span>
+                        </div>
+                    </div>
+                    <div class="relative flex items-center justify-center">
+                        <div class="w-[400px] h-[400px] bg-surface rounded-full flex items-center justify-center overflow-hidden shadow-[0_30px_80px_rgba(166,31,31,0.12)]">
+                            <div class="text-[200px] select-none">🦆</div>
+                        </div>
+                        <div class="absolute bottom-4 -left-8 bg-white rounded-2xl shadow-lg px-5 py-3 border border-gray-100">
+                            <p class="text-xs text-text-light font-bold">Daily Orders</p>
+                            <p class="font-serif text-2xl font-bold text-primary">4,200+</p>
+                        </div>
+                        <div class="absolute top-8 -right-4 bg-primary text-white rounded-2xl px-5 py-3 shadow-lg">
+                            <p class="text-xs font-bold opacity-80">Rating</p>
+                            <p class="font-serif font-bold text-2xl">4.9 ⭐</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- LEGACY -->
+                <section class="bg-white py-16">
+                    <div class="max-w-7xl mx-auto px-8">
+                        <h2 class="font-serif font-bold text-4xl text-text-brown text-center mb-2">A Legacy of Precision</h2>
+                        <div class="flex justify-center mb-12"><div class="w-16 h-1 bg-secondary rounded"></div></div>
+                        <div class="grid grid-cols-3 gap-8">
+                            <div class="text-center p-8 rounded-3xl border border-gray-100 hover:shadow-lg transition-shadow">
+                                <div class="w-14 h-14 bg-red-50 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <span class="material-symbols-outlined text-primary text-2xl">eco</span>
+                                </div>
+                                <h3 class="font-serif font-bold text-xl mb-2">Fresh Ingredients</h3>
+                                <p class="text-sm text-text-light leading-relaxed">Sourced daily from local organic farms and trusted suppliers for peak vibrancy.</p>
+                            </div>
+                            <div class="text-center p-8 rounded-3xl border border-gray-100 hover:shadow-lg transition-shadow">
+                                <div class="w-14 h-14 bg-red-50 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <span class="material-symbols-outlined text-primary text-2xl">electric_bolt</span>
+                                </div>
+                                <h3 class="font-serif font-bold text-xl mb-2">Fast Delivery</h3>
+                                <p class="text-sm text-text-light leading-relaxed">Our precision logistics ensure your meal arrives at the perfect temperature, every single time.</p>
+                            </div>
+                            <div class="text-center p-8 rounded-3xl border border-gray-100 hover:shadow-lg transition-shadow">
+                                <div class="w-14 h-14 bg-red-50 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <span class="material-symbols-outlined text-primary text-2xl">workspace_premium</span>
+                                </div>
+                                <h3 class="font-serif font-bold text-xl mb-2">20+ Years</h3>
+                                <p class="text-sm text-text-light leading-relaxed"><span class="font-bold text-secondary">The Dynasty Continues</span><br>Two decades of perfecting traditional techniques with a modern, innovative culinary twist.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- CHEF'S SIGNATURE -->
+                <section class="max-w-7xl mx-auto px-8 py-16">
+                    <div class="flex items-center justify-between mb-8">
+                        <div>
+                            <h2 class="font-serif font-bold text-4xl text-text-brown">Chef's Signature Selection</h2>
+                            <p class="text-text-light mt-1">Masterpieces crafted by our Executive Chef, blending imperial recipes with avant-garde presentation.</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="w-10 h-10 border border-gray-200 rounded-full flex items-center justify-center hover:border-primary hover:text-primary transition-all" onclick="scrollDesktopCards(-1)">←</button>
+                            <button class="w-10 h-10 border border-gray-200 rounded-full flex items-center justify-center hover:border-primary hover:text-primary transition-all" onclick="scrollDesktopCards(1)">→</button>
+                        </div>
+                    </div>
+                    <div class="flex gap-6 overflow-x-auto no-scrollbar pb-4" id="d-signature-scroll">
+                        <!-- Injected via JS -->
+                    </div>
+                    <div class="text-center mt-10">
+                        <button class="border-2 border-primary text-primary font-bold px-10 py-3 rounded-full hover:bg-primary hover:text-white transition-all" onclick="dNav('d-menu')">Discover More Delicacies</button>
+                    </div>
+                </section>
+
+                <!-- FIND A OUTLET DARK BAND -->
+                <section class="bg-text-brown text-white py-16">
+                    <div class="max-w-7xl mx-auto px-8 flex items-center justify-between gap-12">
+                        <div class="max-w-md">
+                            <h2 class="font-serif font-bold text-4xl mb-3">Find the Imperial Spirit Near You</h2>
+                            <p class="text-white/70 text-sm leading-relaxed mb-8">From the heart of the city to the coastal suburbs, discover our 12 premium dining locations.</p>
+                            <div class="flex gap-3">
+                                <div class="flex items-center gap-2 bg-white/10 rounded-full px-4 py-3 flex-grow">
+                                    <span class="material-symbols-outlined text-white/60 text-lg">location_on</span>
+                                    <input placeholder="Enter your city..." class="bg-transparent text-white text-sm outline-none w-full placeholder:text-white/40" />
+                                </div>
+                                <button class="bg-secondary text-text-brown font-bold px-6 py-3 rounded-full hover:bg-secondary/90 transition-colors whitespace-nowrap" onclick="dNav('d-outlets')">Locate Outlet</button>
+                            </div>
+                        </div>
+                        <div class="flex-shrink-0 w-96 h-56 bg-white/5 rounded-2xl flex items-center justify-center text-6xl border border-white/10">
+                            🗺️
+                        </div>
+                    </div>
+                </section>
+
+                <!-- DESKTOP FOOTER -->
+                <footer class="bg-white border-t border-gray-100 py-16">
+                    <div class="max-w-7xl mx-auto px-8 grid grid-cols-4 gap-12 mb-12">
+                        <div>
+                            <h3 class="font-serif font-bold text-xl text-primary mb-3">Half Fried</h3>
+                            <p class="text-xs text-text-light leading-relaxed">Crafting a new dynasty of flavor since 2004. Our commitment to culinary excellence is matched only by our passion to deliver.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm text-text-main mb-4">The Brand</h4>
+                            <ul class="space-y-2 text-sm text-text-light">
+                                <li class="hover:text-primary cursor-pointer transition-colors">Brand Story</li>
+                                <li class="hover:text-primary cursor-pointer transition-colors">Our Heritage</li>
+                                <li class="hover:text-primary cursor-pointer transition-colors">Chef's Table</li>
+                                <li class="hover:text-primary cursor-pointer transition-colors">Signature Dishes</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm text-text-main mb-4">Services</h4>
+                            <ul class="space-y-2 text-sm text-text-light">
+                                <li class="hover:text-primary cursor-pointer transition-colors" onclick="dNav('d-outlets')">Find an Outlet</li>
+                                <li class="hover:text-primary cursor-pointer transition-colors">Book a Table</li>
+                                <li class="hover:text-primary cursor-pointer transition-colors">Catering Services</li>
+                                <li class="hover:text-primary cursor-pointer transition-colors">Join the Dynasty</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm text-text-main mb-4">Connect</h4>
+                            <ul class="space-y-2 text-sm text-text-light">
+                                <li class="hover:text-primary cursor-pointer transition-colors">Contact Us</li>
+                                <li class="hover:text-primary cursor-pointer transition-colors">Privacy Policy</li>
+                                <li class="hover:text-primary cursor-pointer transition-colors">Terms of Service</li>
+                            </ul>
+                            <div class="mt-5">
+                                <p class="text-xs font-bold text-text-main mb-2">Newsletter</p>
+                                <div class="flex gap-2">
+                                    <input placeholder="Email" class="text-xs border border-gray-200 rounded-lg px-3 py-2 outline-none focus:border-primary flex-grow" />
+                                    <button class="bg-primary text-white px-3 py-2 rounded-lg"><span class="material-symbols-outlined text-[16px]">send</span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="max-w-7xl mx-auto px-8 border-t border-gray-100 pt-6 text-xs text-text-light text-center">
+                        © 2024 Half Fried. All Rights Reserved. Crafted with Culinary Precision.
+                    </div>
+                </footer>
+            </div>
+
+            <!-- PAGE: MENU -->
+            <div id="d-menu" class="d-page hidden">
+                <div class="max-w-7xl mx-auto px-8 py-10 flex gap-10">
+                    <!-- LEFT SIDEBAR -->
+                    <aside class="w-64 shrink-0">
+                        <h2 class="font-serif font-bold text-3xl text-text-brown mb-6">Discover Menu</h2>
+                        <ul class="space-y-1" id="d-menu-cat-list">
+                            <!-- Injected via JS -->
+                        </ul>
+                        <!-- Reward Card -->
+                        <div class="mt-8 bg-primary text-white rounded-2xl p-5">
+                            <p class="text-xs font-bold uppercase tracking-widest opacity-70 mb-1">Dynasty Reward</p>
+                            <h4 class="font-serif font-bold text-lg mb-3">Join the Empress Club</h4>
+                            <button class="bg-secondary text-text-brown text-xs font-bold px-5 py-2 rounded-full" onclick="alert('Joining Dynasty Rewards...')">Learn More</button>
+                        </div>
+                    </aside>
+
+                    <!-- RIGHT CONTENT -->
+                    <div class="flex-grow">
+                        <!-- Top filters -->
+                        <div class="flex items-center gap-4 mb-8">
+                            <div class="flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-2.5 flex-grow max-w-sm shadow-sm">
+                                <span class="material-symbols-outlined text-text-light text-[18px]">search</span>
+                                <input placeholder="Search for delicacies..." class="text-sm outline-none bg-transparent w-full" onkeyup="dSearchMenu(this.value)" />
+                            </div>
+                            <button class="flex items-center gap-2 bg-primary text-white px-4 py-2.5 rounded-full text-sm font-bold" onclick="openFilterPanel()">
+                                <span class="material-symbols-outlined text-[16px]">tune</span> Filters
+                            </button>
+                            <button id="d-veg-btn" class="flex items-center gap-2 border border-success text-success px-4 py-2.5 rounded-full text-sm font-bold hover:bg-green-50 transition-colors" onclick="dToggleVeg()">
+                                <div class="w-3 h-3 bg-success rounded-full"></div> Veg Only
+                            </button>
+                            <button class="flex items-center gap-2 border border-secondary text-text-brown px-4 py-2.5 rounded-full text-sm font-bold hover:bg-yellow-50 transition-colors">
+                                ⭐ Bestsellers
+                            </button>
+                        </div>
+
+                        <!-- Category Title & Item Count -->
+                        <div class="flex items-center justify-between mb-6">
+                            <div>
+                                <h2 class="font-serif font-bold text-3xl text-text-brown" id="d-menu-cat-title">All Items</h2>
+                                <p class="text-text-light text-sm mt-0.5" id="d-menu-cat-subtitle">Elevate your palate with our handcrafted selection.</p>
+                            </div>
+                            <span class="text-sm text-text-light font-bold" id="d-menu-count"></span>
+                        </div>
+
+                        <!-- Item Grid -->
+                        <div class="grid grid-cols-3 gap-6" id="d-menu-grid"></div>
+
+                        <!-- Load More -->
+                        <div class="text-center mt-10">
+                            <button class="border-2 border-primary text-primary font-bold px-10 py-3 rounded-full hover:bg-primary hover:text-white transition-all">Discover More Delicacies</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mini Footer -->
+                <div class="border-t border-gray-100 py-8 text-center text-xs text-text-light">
+                    © 2024 Half Fried. All Rights Reserved. Crafted with Culinary Precision.
+                </div>
+            </div>
+
+            <!-- PAGE: OUTLETS -->
+            <div id="d-outlets" class="d-page hidden">
+                <div class="flex h-[calc(100vh-64px)]">
+                    <!-- LEFT PANEL -->
+                    <div class="w-[380px] shrink-0 flex flex-col border-r border-gray-100 bg-white overflow-y-auto">
+                        <div class="p-6 border-b border-gray-100">
+                            <h1 class="font-serif font-bold text-3xl text-primary mb-1">Find an Outlet</h1>
+                            <p class="text-sm text-text-light">Locate your nearest culinary destination from our dynasty.</p>
+                            <div class="flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 mt-4">
+                                <span class="material-symbols-outlined text-text-light text-[18px]">search</span>
+                                <input placeholder="Search by area or street..." class="text-sm outline-none bg-transparent w-full" />
+                            </div>
+                            <div class="flex gap-2 mt-3">
+                                <button class="bg-primary text-white px-3 py-1.5 rounded-full text-xs font-bold">Nearest First</button>
+                                <button class="bg-gray-100 text-text-light px-3 py-1.5 rounded-full text-xs font-bold">Open Now</button>
+                                <button class="bg-gray-100 text-text-light px-3 py-1.5 rounded-full text-xs font-bold">Dine-In Available</button>
+                            </div>
+                        </div>
+                        <div class="p-4 space-y-3" id="d-outlet-list"></div>
+                    </div>
+                    <!-- RIGHT MAP -->
+                    <div class="flex-grow bg-gray-200 flex items-center justify-center relative">
+                        <div class="text-center text-gray-400">
+                            <span class="material-symbols-outlined text-6xl mb-3 block">map</span>
+                            <p class="text-sm font-bold">Interactive Map</p>
+                            <p class="text-xs mt-1">Select an outlet to view on map</p>
+                        </div>
+                        <!-- Overlay fictional map grid -->
+                        <div class="absolute inset-0" style="background-image: url('https://api.mapbox.com/styles/v1/mapbox/light-v11/static/72.8777,19.0760,11,0/800x700?access_token=pk.placeholder'); background-size: cover; opacity: 0.15"></div>
+                        <div class="absolute bottom-4 left-4 flex gap-2">
+                            <span class="flex items-center gap-1 bg-white px-3 py-1.5 rounded-full text-xs font-bold shadow-sm">🏆 Imperial Flagship</span>
+                            <span class="flex items-center gap-1 bg-white px-3 py-1.5 rounded-full text-xs font-bold shadow-sm">⭐ Classic Dynasty</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE: CART / CHECKOUT -->
+            <div id="d-cart" class="d-page hidden">
+                <div class="max-w-7xl mx-auto px-8 py-10">
+                    <h1 class="font-serif font-bold text-4xl text-text-brown mb-1">Review Your Order</h1>
+                    <p class="text-text-light text-sm mb-8">Curating culinary excellence for your table.</p>
+
+                    <div class="flex gap-10 items-start">
+                        <!-- LEFT: Order + Delivery + Payment -->
+                        <div class="flex-grow space-y-8">
+
+                            <!-- Order Details -->
+                            <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+                                <h2 class="font-bold text-lg flex items-center gap-2 mb-5">
+                                    <span class="material-symbols-outlined text-primary">restaurant</span> Order Details
+                                </h2>
+                                <div id="d-cart-items" class="space-y-4"></div>
+                            </div>
+
+                            <!-- Delivery Address -->
+                            <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+                                <h2 class="font-bold text-lg flex items-center gap-2 mb-5">
+                                    <span class="material-symbols-outlined text-primary">location_on</span> Delivery Sanctuary
+                                </h2>
+                                <div class="space-y-4">
+                                    <div>
+                                        <label class="text-xs font-bold text-text-light uppercase tracking-wider block mb-1.5">Recipient Name</label>
+                                        <input placeholder="Your full name" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-primary transition-colors" />
+                                    </div>
+                                    <div>
+                                        <label class="text-xs font-bold text-text-light uppercase tracking-wider block mb-1.5">Street Address</label>
+                                        <input placeholder="Building no., Street, Area" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-primary transition-colors" />
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="text-xs font-bold text-text-light uppercase tracking-wider block mb-1.5">Apartment / Suite</label>
+                                            <input placeholder="Floor, Unit" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-primary transition-colors" />
+                                        </div>
+                                        <div>
+                                            <label class="text-xs font-bold text-text-light uppercase tracking-wider block mb-1.5">Postal Code</label>
+                                            <input placeholder="PIN Code" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-primary transition-colors" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Payment -->
+                            <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+                                <h2 class="font-bold text-lg flex items-center gap-2 mb-5">
+                                    <span class="material-symbols-outlined text-primary">credit_card</span> Payment Essence
+                                </h2>
+                                <div class="grid grid-cols-3 gap-3 mb-5">
+                                    <label class="border-2 border-primary bg-red-50 rounded-xl p-3 flex items-center gap-3 cursor-pointer">
+                                        <input type="radio" name="dpayment" checked class="text-primary">
+                                        <span class="material-symbols-outlined text-primary text-[18px]">credit_card</span>
+                                        <span class="text-sm font-bold">Card</span>
+                                        <span class="ml-auto w-2 h-2 bg-secondary rounded-full"></span>
+                                    </label>
+                                    <label class="border border-gray-200 rounded-xl p-3 flex items-center gap-3 cursor-pointer hover:border-primary transition-colors">
+                                        <input type="radio" name="dpayment" class="text-primary">
+                                        <span class="material-symbols-outlined text-text-light text-[18px]">grid_view</span>
+                                        <span class="text-sm font-bold">UPI</span>
+                                    </label>
+                                    <label class="border border-gray-200 rounded-xl p-3 flex items-center gap-3 cursor-pointer hover:border-primary transition-colors">
+                                        <input type="radio" name="dpayment" class="text-primary">
+                                        <span class="material-symbols-outlined text-text-light text-[18px]">account_balance</span>
+                                        <span class="text-sm font-bold">Net Banking</span>
+                                    </label>
+                                </div>
+                                <div class="space-y-3">
+                                    <div class="flex items-center gap-2 border border-gray-200 rounded-xl px-4 py-3">
+                                        <span class="material-symbols-outlined text-text-light text-[18px]">lock</span>
+                                        <input placeholder="•••• •••• •••• ••••" class="outline-none text-sm flex-grow bg-transparent" />
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-3">
+                                        <input placeholder="MM / YY" class="border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-primary" />
+                                        <input placeholder="CVV" class="border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-primary" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- RIGHT: Order Summary -->
+                        <div class="w-80 shrink-0 sticky top-24">
+                            <div class="bg-surface-light border border-gray-100 rounded-2xl p-6 shadow-sm">
+                                <h3 class="font-serif font-bold text-xl mb-5">Order Summary</h3>
+                                <div class="space-y-3 text-sm mb-4" id="d-summary-lines">
+                                    <div class="flex justify-between"><span class="text-text-light">Subtotal</span><span class="font-bold" id="d-chk-subtotal">₹0</span></div>
+                                    <div class="flex justify-between"><span class="text-text-light">Service Fee (5%)</span><span class="font-bold" id="d-chk-tax">₹0</span></div>
+                                    <div class="flex justify-between"><span class="text-text-light">Delivery</span><span class="font-bold text-success">FREE</span></div>
+                                </div>
+                                <div class="border-t border-gray-200 pt-3 flex justify-between items-center mb-4">
+                                    <span class="font-bold text-sm">Grand Total</span>
+                                    <span class="font-serif font-bold text-2xl text-primary" id="d-chk-total">₹0</span>
+                                </div>
+                                <!-- Promo -->
+                                <div>
+                                    <p class="text-xs font-bold text-text-light uppercase tracking-wider mb-2">Promo Code</p>
+                                    <div class="flex gap-2">
+                                        <input placeholder="Enter code" class="flex-grow border border-gray-200 rounded-xl px-3 py-2 text-sm outline-none focus:border-primary" />
+                                        <button class="bg-primary text-white px-4 py-2 rounded-xl text-sm font-bold" onclick="alert('Promo applied!')">Apply</button>
+                                    </div>
+                                </div>
+                                <button class="w-full bg-primary text-white font-bold py-4 rounded-2xl mt-5 flex items-center justify-center gap-2 shadow-[0_8px_20px_rgba(166,31,31,0.3)] hover:bg-primary/90 transition-all" onclick="dPlaceOrder()">
+                                    <span class="material-symbols-outlined text-[20px]">lock</span>
+                                    Place Order & Feast
+                                </button>
+                                <p class="text-center text-xs text-text-light mt-3">Secured by Imperial Encryption. Taxes calculated at checkout.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <div class="border-t border-gray-100 py-8 text-center text-xs text-text-light mt-12">
+                    © 2024 Half Fried. All Rights Reserved.
+                </div>
+            </div>
+
+            <!-- PAGE: LOGIN -->
+            <div id="d-login" class="d-page hidden flex items-center justify-center min-h-[calc(100vh-64px)] bg-gray-50 py-12">
+                <div class="bg-white p-10 rounded-3xl shadow-lg border border-gray-100 max-w-md w-full text-center">
+                    <h2 class="font-serif font-bold text-4xl text-primary mb-2">Welcome</h2>
+                    <p class="text-text-light text-sm mb-8">Sign in to your Dynasty account to track orders and earn rewards.</p>
+                    <div class="space-y-4">
+                        <input type="email" placeholder="Email Address" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-primary transition-colors text-left" value="user@example.com" />
+                        <input type="password" placeholder="Password" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-primary transition-colors text-left" value="password" />
+                        <button class="w-full bg-primary text-white font-bold py-3.5 rounded-xl shadow-[0_4px_14px_rgba(166,31,31,0.3)] hover:bg-primary/90 transition-all" onclick="dLogin()">Sign In</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE: PROFILE -->
+            <div id="d-profile" class="d-page hidden">
+                <div class="max-w-7xl mx-auto px-8 py-10 flex gap-8">
+                    <!-- Sidebar -->
+                    <aside class="w-64 shrink-0 space-y-2">
+                        <div class="p-6 bg-white border border-gray-100 rounded-2xl mb-6 text-center shadow-sm">
+                            <div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3 text-primary text-4xl">
+                                <span class="material-symbols-outlined">person</span>
+                            </div>
+                            <h3 class="font-bold text-lg text-text-brown">User Profile</h3>
+                            <p class="text-xs text-text-light">+91 9876543210</p>
+                        </div>
+                        <button class="w-full flex items-center gap-3 px-4 py-3 bg-red-50 text-primary rounded-xl font-bold text-sm text-left"><span class="material-symbols-outlined text-[18px]">person</span> Personal Info</button>
+                        <button class="w-full flex items-center gap-3 px-4 py-3 text-text-light hover:bg-gray-50 rounded-xl hover:text-text-main font-bold text-sm text-left transition-colors" onclick="dNav('d-orders')"><span class="material-symbols-outlined text-[18px]">receipt_long</span> Order History</button>
+                        <button class="w-full flex items-center gap-3 px-4 py-3 text-text-light hover:bg-gray-50 rounded-xl hover:text-text-main font-bold text-sm text-left transition-colors"><span class="material-symbols-outlined text-[18px]">location_on</span> Saved Addresses</button>
+                        <button class="w-full flex items-center gap-3 px-4 py-3 text-text-light hover:bg-gray-50 rounded-xl hover:text-text-main font-bold text-sm text-left transition-colors"><span class="material-symbols-outlined text-[18px]">credit_card</span> Payment Methods</button>
+                        <div class="pt-4 mt-2 border-t border-gray-100">
+                            <button class="w-full flex items-center gap-3 px-4 py-3 text-primary hover:bg-red-50 rounded-xl font-bold text-sm text-left transition-colors" onclick="dLogout()"><span class="material-symbols-outlined text-[18px]">logout</span> Log Out</button>
+                        </div>
+                    </aside>
+                    <!-- Content -->
+                    <div class="flex-grow bg-white border border-gray-100 rounded-2xl p-8 shadow-sm h-fit">
+                        <h2 class="font-serif font-bold text-3xl text-text-brown mb-6">Personal Info</h2>
+                        <div class="space-y-6 max-w-md">
+                            <div>
+                                <label class="text-xs font-bold text-text-light uppercase tracking-wider block mb-1.5">Full Name</label>
+                                <input type="text" value="User Profile" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-primary flex-grow bg-gray-50" readonly />
+                            </div>
+                            <div>
+                                <label class="text-xs font-bold text-text-light uppercase tracking-wider block mb-1.5">Email Address</label>
+                                <input type="email" value="user@example.com" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-primary flex-grow bg-gray-50" readonly />
+                            </div>
+                            <div>
+                                <label class="text-xs font-bold text-text-light uppercase tracking-wider block mb-1.5">Phone Number</label>
+                                <input type="text" value="+91 9876543210" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-primary flex-grow bg-gray-50" readonly />
+                            </div>
+                            <button class="border border-gray-200 text-text-main font-bold px-6 py-2.5 rounded-xl hover:border-primary hover:text-primary transition-colors text-sm">Edit Profile</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE: ORDERS -->
+            <div id="d-orders" class="d-page hidden">
+                <div class="max-w-7xl mx-auto px-8 py-10 flex gap-8 min-h-[50vh]">
+                    <div class="flex-grow">
+                        <h2 class="font-serif font-bold text-4xl text-text-brown mb-2">Order History</h2>
+                        <p class="text-text-light text-sm mb-8">Review your past culinary experiences.</p>
+                        
+                        <div class="space-y-6">
+                            <!-- Placeholder Order -->
+                            <div class="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm flex items-start gap-6 hover:border-primary transition-colors cursor-pointer">
+                                <div class="w-16 h-16 bg-surface-light rounded-xl flex items-center justify-center text-3xl shrink-0">🥡</div>
+                                <div class="flex-grow">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <h4 class="font-bold text-lg text-text-main">Order #HF-90812</h4>
+                                        <span class="bg-green-100 text-success text-[10px] font-bold px-2 py-1 rounded-lg uppercase">Delivered</span>
+                                    </div>
+                                    <p class="text-sm text-text-light mb-3">Today, 2:30 PM • 3 Items • Cash on Delivery</p>
+                                    <div class="text-sm font-bold text-text-main border-l-2 border-primary pl-3 py-1 mb-4 opacity-80">
+                                        2x Chicken Hakka Noodles, 1x Veg Manchurian
+                                    </div>
+                                    <div class="flex items-center gap-4">
+                                        <button class="bg-gray-100 text-text-main px-4 py-2 rounded-xl text-xs font-bold hover:bg-gray-200 transition-colors">View Details</button>
+                                        <button class="bg-primary text-white px-4 py-2 rounded-xl text-xs font-bold hover:bg-primary/90 transition-colors">Reorder</button>
+                                    </div>
+                                </div>
+                                <div class="text-right shrink-0">
+                                    <p class="text-xs text-text-light mb-1">Total Amount</p>
+                                    <p class="font-bold text-xl text-primary">₹540</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- PAGE: ORDER STATUS -->
+            <div id="d-order-status" class="d-page hidden min-h-[calc(100vh-64px)] bg-surface flex items-center justify-center py-12">
+                <div class="bg-white rounded-3xl p-10 max-w-2xl w-full border border-gray-100 shadow-lg text-center">
+                    <div class="w-24 h-24 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-6 shadow-inner">
+                        <span class="material-symbols-outlined text-success text-5xl">check_circle</span>
+                    </div>
+                    <h2 class="font-serif font-bold text-4xl text-text-brown mb-2">Order Confirmed!</h2>
+                    <p class="text-text-light text-sm mb-10">Your order <span class="font-bold text-text-main">#HF-8092</span> has been placed successfully.</p>
+                    
+                    <!-- Progress Tracker / Stepper -->
+                    <div class="relative flex justify-between max-w-lg mx-auto mb-12">
+                        <div class="absolute top-1/2 left-0 w-full h-1 bg-gray-100 -translate-y-1/2 rounded z-0"></div>
+                        <div class="absolute top-1/2 left-0 w-1/3 h-1 bg-success -translate-y-1/2 rounded z-0 transition-all duration-1000" id="d-order-progress-bar"></div>
+                        
+                        <div class="relative z-10 flex flex-col items-center gap-2">
+                            <div class="w-10 h-10 rounded-full bg-success text-white flex items-center justify-center shadow-md">
+                                <span class="material-symbols-outlined text-[20px]">receipt</span>
+                            </div>
+                            <span class="text-[10px] font-bold text-success uppercase">Placed</span>
+                        </div>
+                        <div class="relative z-10 flex flex-col items-center gap-2">
+                            <div class="w-10 h-10 rounded-full bg-success text-white flex items-center justify-center shadow-md" id="d-step-prep-icon">
+                                <span class="material-symbols-outlined text-[20px]">skillet</span>
+                            </div>
+                            <span class="text-[10px] font-bold text-success uppercase" id="d-step-prep-text">Preparing</span>
+                        </div>
+                        <div class="relative z-10 flex flex-col items-center gap-2">
+                            <div class="w-10 h-10 rounded-full bg-white border-2 border-gray-200 text-gray-300 flex items-center justify-center transition-colors duration-500" id="d-step-delivery-icon">
+                                <span class="material-symbols-outlined text-[20px]">two_wheeler</span>
+                            </div>
+                            <span class="text-[10px] font-bold text-gray-400 uppercase transition-colors" id="d-step-delivery-text">On the Way</span>
+                        </div>
+                        <div class="relative z-10 flex flex-col items-center gap-2">
+                            <div class="w-10 h-10 rounded-full bg-white border-2 border-gray-200 text-gray-300 flex items-center justify-center transition-colors duration-500" id="d-step-done-icon">
+                                <span class="material-symbols-outlined text-[20px]">home</span>
+                            </div>
+                            <span class="text-[10px] font-bold text-gray-400 uppercase transition-colors" id="d-step-done-text">Delivered</span>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="bg-gray-50 rounded-2xl p-6 flex items-center justify-between mt-8">
+                        <div class="text-left">
+                            <p class="text-xs text-text-light font-bold uppercase mb-1">Estimated Arrival</p>
+                            <p class="text-2xl font-serif font-bold text-primary">30-45 mins</p>
+                        </div>
+                        <div class="flex gap-4">
+                            <button class="bg-white border border-gray-200 px-6 py-2.5 rounded-xl font-bold text-sm text-text-main shadow-sm hover:border-primary transition-colors hover:text-primary" onclick="dNav('d-orders')">View Orders</button>
+                            <button class="bg-primary px-6 py-2.5 rounded-xl font-bold text-sm text-white shadow-sm hover:bg-primary/90 transition-colors" onclick="dNav('d-home')">Back to Home</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE: ABOUT US -->
+            <div id="d-about" class="d-page hidden">
+                <!-- HERO -->
+                <section class="max-w-7xl mx-auto px-8 pt-16 pb-12 text-center">
+                    <h1 class="font-serif font-bold text-5xl text-text-brown mb-4">The Half Fried Story</h1>
+                    <p class="text-text-light text-lg max-w-2xl mx-auto">Founded on the bustling streets in 2004, our journey is a testament to the pursuit of culinary perfection. We bring the rich heritage of Asian cuisine to your plate.</p>
+                </section>
+                <section class="max-w-5xl mx-auto px-8 pb-20 grid grid-cols-2 gap-12 items-center">
+                    <div class="bg-gray-100 rounded-3xl h-80 flex items-center justify-center overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Restaurant interior" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <h2 class="font-serif font-bold text-3xl text-text-brown mb-4">Our Heritage</h2>
+                        <p class="text-text-light leading-relaxed mb-6">What started as a modest cart serving authentic wok-tossed noodles has evolved into a dynasty of flavor. Our secret? An uncompromising commitment to fresh ingredients, traditional cooking techniques, and a modern approach to hospitality.</p>
+                        <button class="border border-primary text-primary font-bold px-6 py-2.5 rounded-full hover:bg-primary hover:text-white transition-all text-sm">Join Our Team</button>
+                    </div>
+                </section>
+            </div>
+
+        </main>
+    </div><!-- end desktop -->
+
+    <style>
+        /* Desktop nav link styles */
+        .desktop-nav-link {
+            cursor: pointer;
+            position: relative;
+            transition: color 0.2s;
+        }
+        .desktop-nav-link:hover, .desktop-nav-link.active-link {
+            color: #A61F1F;
+        }
+        .desktop-nav-link.active-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0; right: 0;
+            height: 2px;
+            background: #A61F1F;
+            border-radius: 1px;
+        }
+        /* Desktop page transitions */
+        .d-page { animation: fadeIn 0.25s ease; }
+    </style>
+
+    <script>
+    // ===================== DESKTOP JS =====================
+    window.dNav = (pageId) => {
+        document.querySelectorAll('.d-page').forEach(p => p.classList.add('hidden'));
+        const target = document.getElementById(pageId);
+        if (target) target.classList.remove('hidden');
+
+        // Update nav links
+        document.querySelectorAll('.desktop-nav-link').forEach(l => l.classList.remove('active-link'));
+        const linkMap = { 'd-home': 'dnl-home', 'd-menu': 'dnl-menu', 'd-orders': 'dnl-orders', 'd-about': 'dnl-about' };
+        if (linkMap[pageId]) document.getElementById(linkMap[pageId])?.classList.add('active-link');
+
+        window.scrollTo({ top: 0 });
+        if (pageId === 'd-cart') renderDCart();
+        if (pageId === 'd-menu') renderDMenu();
+        if (pageId === 'd-outlets') renderDOutlets();
+        if (pageId === 'd-home') renderDSignature();
+    };
+
+    function getCartItems() {
+        // Access the shared cart from main.js scope
+        try { return window.__hfCart || {}; } catch(e) { return {}; }
+    }
+    function getDB() {
+        try { return window.__hfDB || { items: [], categories: [], branches: [] }; } catch(e) { return { items: [], categories: [], branches: [] }; }
+    }
+
+    window.renderDSignature = () => {
+        const db = getDB();
+        const scroll = document.getElementById('d-signature-scroll');
+        if (!scroll || !db.items.length) return;
+        const items = db.items.slice(0, 6);
+        scroll.innerHTML = items.map(item => {
+            const price = item.basePrice || (item.variants ? item.variants[0].price : 0);
+            const emoji = getDeskEmoji(item);
+            return `
+            <div class="min-w-[240px] bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden hover:shadow-lg transition-all shrink-0 group">
+                <div class="h-40 bg-surface flex items-center justify-center text-6xl relative overflow-hidden">
+                    <div class="absolute inset-0 flex items-center justify-center">${emoji}</div>
+                    <div class="absolute top-3 left-3 bg-secondary text-text-brown text-[9px] font-bold px-2 py-0.5 rounded shadow-sm">CHEF'S SPECIAL</div>
+                    <div class="absolute top-3 right-3 bg-primary text-white text-xs font-bold px-2 py-1 rounded-lg">₹${price}</div>
+                </div>
+                <div class="p-4">
+                    <h4 class="font-bold text-text-main text-sm leading-tight mb-1">${item.name}</h4>
+                    <p class="text-xs text-text-light line-clamp-2 mb-3">${item.description || 'A timeless classic.'}</p>
+                    <button class="w-full border border-primary text-primary py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1 hover:bg-primary hover:text-white transition-all" onclick="dAddToCart('${item.id}')">
+                        <span class="material-symbols-outlined text-[14px]">add_shopping_cart</span> Add to Cart
+                    </button>
+                </div>
+            </div>`;
+        }).join('');
+    };
+
+    let currentDCat = 'all';
+    let currentDQuery = '';
+    
+    window.renderDMenu = () => {
+        const db = getDB();
+        // Render categories sidebar
+        const catList = document.getElementById('d-menu-cat-list');
+        if (catList && db.categories.length) {
+            catList.innerHTML = db.categories.map((c, i) => `
+                <li class="flex items-center justify-between px-3 py-2.5 rounded-xl cursor-pointer transition-colors hover:bg-red-50 hover:text-primary font-bold text-sm ${i===0 ? 'bg-red-50 text-primary' : 'text-text-light'}" onclick="dSelectCat('${c.id}', '${c.name}', this)">
+                    ${c.name}
+                    <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+                </li>
+            `).join('');
+        }
+        dRenderMenuGrid(db.items, true);
+    };
+
+    window.dSelectCat = (catId, catName, el) => {
+        const db = getDB();
+        currentDCat = catId;
+        document.querySelectorAll('#d-menu-cat-list li').forEach(li => {
+            li.classList.remove('bg-red-50', 'text-primary');
+            li.classList.add('text-text-light');
+        });
+        el.classList.add('bg-red-50', 'text-primary');
+        el.classList.remove('text-text-light');
+
+        const title = document.getElementById('d-menu-cat-title');
+        if (title) title.innerText = catName;
+
+        let filtered = catId === 'all' ? db.items : db.items.filter(i => i.categoryId === catId);
+        if (dVegOnly) filtered = filtered.filter(i => i.isVeg);
+        if (currentDQuery) filtered = filtered.filter(i => i.name.toLowerCase().includes(currentDQuery.toLowerCase()));
+
+        dRenderMenuGrid(filtered, catId === 'all' && !currentDQuery);
+    };
+
+    window.dRenderMenuGrid = (items, showCategories = false) => {
+        const grid = document.getElementById('d-menu-grid');
+        const count = document.getElementById('d-menu-count');
+        const db = getDB();
+        if (!grid) return;
+        if (count) count.innerText = `${items.length} Items Found`;
+
+        const renderItems = (itemList) => itemList.map(item => {
+            const price = item.basePrice || (item.variants ? item.variants[0].price : 0);
+            const emoji = getDeskEmoji(item);
+            const vegBadge = item.isVeg
+                ? `<span class="bg-green-100 text-success text-[9px] font-bold px-2 py-0.5 rounded">VEG</span>`
+                : `<span class="bg-red-100 text-primary text-[9px] font-bold px-2 py-0.5 rounded">NON-VEG</span>`;
+            return `
+            <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden hover:shadow-lg transition-all group">
+                <div class="h-36 bg-surface-light flex items-center justify-center text-5xl relative">
+                    ${emoji}
+                    <div class="absolute top-2 left-2 flex gap-1">${vegBadge}</div>
+                </div>
+                <div class="p-4">
+                    <h4 class="font-bold text-text-main text-sm leading-tight mb-1">${item.name}</h4>
+                    <p class="text-xs text-text-light line-clamp-2 mb-3 h-8">${item.description || 'A timeless Half Fried classic.'}</p>
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-primary text-base">₹${price}</span>
+                        <button class="border border-primary text-primary px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1 hover:bg-primary hover:text-white transition-all" onclick="dAddToCart('${item.id}')">
+                            <span class="material-symbols-outlined text-[14px]">add_shopping_cart</span> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>`;
+        }).join('');
+
+        if (showCategories && db.categories) {
+            let html = '';
+            db.categories.forEach(cat => {
+                const catItems = items.filter(i => i.categoryId === cat.id);
+                if (catItems.length > 0) {
+                    html += `
+                        <div class="col-span-1 md:col-span-2 lg:col-span-3 mt-8 mb-2 border-b border-gray-100 pb-2">
+                            <h3 class="font-serif font-bold text-2xl text-text-brown">${cat.name}</h3>
+                        </div>
+                    `;
+                    html += renderItems(catItems);
+                }
+            });
+            grid.innerHTML = html;
+        } else {
+            grid.innerHTML = renderItems(items);
+        }
+    };
+
+    window.dSearchMenu = (q) => {
+        const db = getDB();
+        currentDQuery = q;
+        let filtered = currentDCat === 'all' ? db.items : db.items.filter(i => i.categoryId === currentDCat);
+        if (dVegOnly) filtered = filtered.filter(i => i.isVeg);
+        if (q) filtered = filtered.filter(i => i.name.toLowerCase().includes(q.toLowerCase()));
+        
+        dRenderMenuGrid(filtered, currentDCat === 'all' && !q);
+    };
+
+    let dVegOnly = false;
+    window.dToggleVeg = () => {
+        dVegOnly = !dVegOnly;
+        const btn = document.getElementById('d-veg-btn');
+        if (btn) btn.classList.toggle('bg-green-50', dVegOnly);
+        const db = getDB();
+        
+        let filtered = currentDCat === 'all' ? db.items : db.items.filter(i => i.categoryId === currentDCat);
+        if (dVegOnly) filtered = filtered.filter(i => i.isVeg);
+        if (currentDQuery) filtered = filtered.filter(i => i.name.toLowerCase().includes(currentDQuery.toLowerCase()));
+
+        dRenderMenuGrid(filtered, currentDCat === 'all' && !currentDQuery);
+    };
+
+    window.renderDOutlets = () => {
+        const db = getDB();
+        const list = document.getElementById('d-outlet-list');
+        if (!list || !db.branches) return;
+        list.innerHTML = db.branches.map((b, i) => `
+            <div class="p-4 rounded-xl border ${i===0 ? 'border-primary bg-red-50/30' : 'border-gray-100 bg-white'} cursor-pointer hover:border-primary hover:shadow-sm transition-all">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h4 class="font-bold text-text-main text-sm">${b.name}</h4>
+                        <p class="text-xs text-text-light mt-0.5">${b.address}</p>
+                    </div>
+                    ${i===0 ? '<span class="bg-green-100 text-success text-[9px] font-bold px-2 py-0.5 rounded uppercase">OPEN</span>' : ''}
+                </div>
+                <div class="flex gap-4 mt-2">
+                    <span class="text-[10px] text-text-light font-bold flex items-center gap-1"><span class="material-symbols-outlined text-[11px]">my_location</span> 2.5 km</span>
+                    <span class="text-[10px] text-text-light font-bold flex items-center gap-1"><span class="material-symbols-outlined text-[11px]">schedule</span> 10 AM - 11 PM</span>
+                </div>
+                <div class="flex gap-2 mt-3">
+                    <button class="flex-1 text-xs font-bold border border-gray-200 rounded-lg py-1.5 hover:border-primary hover:text-primary transition-colors" onclick="alert('Dine-In booking for ${b.name}')">Dine-In</button>
+                    <button class="flex-1 text-xs font-bold bg-primary text-white rounded-lg py-1.5" onclick="window.dAddressSelect && dAddressSelect('${b.id}')">Order</button>
+                </div>
+            </div>
+        `).join('');
+    };
+
+    window.renderDCart = () => {
+        const cart = window.__hfCart || {};
+        const db = getDB();
+        const cartList = document.getElementById('d-cart-items');
+        let subtotal = 0;
+
+        const cartEntries = Object.entries(cart);
+        if (!cartList) return;
+
+        if (cartEntries.length === 0) {
+            cartList.innerHTML = `<div class="text-center py-8 text-text-light">
+                <span class="material-symbols-outlined text-4xl block mb-2">shopping_bag</span>
+                <p class="text-sm font-bold">Your cart is empty</p>
+                <button class="mt-4 bg-primary text-white px-6 py-2 rounded-full text-sm font-bold" onclick="dNav('d-menu')">Browse Menu</button>
+            </div>`;
+            return;
+        }
+
+        cartList.innerHTML = cartEntries.map(([key, item]) => {
+            const lineTotal = item.pricePerItem * item.quantity;
+            subtotal += lineTotal;
+            const baseItem = db.items.find(i => i.id === item.itemId);
+            const emoji = baseItem ? getDeskEmoji(baseItem) : '🍽️';
+            return `
+            <div class="flex gap-4 items-center">
+                <div class="w-16 h-16 bg-surface-light rounded-xl flex items-center justify-center text-3xl shrink-0">${emoji}</div>
+                <div class="flex-grow">
+                    <h4 class="font-bold text-sm text-text-main">${item.name}</h4>
+                    <p class="text-xs text-text-light">₹${item.pricePerItem} each</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button class="w-7 h-7 border border-gray-200 rounded-full text-sm flex items-center justify-center hover:border-primary hover:text-primary" onclick="removeFromCartKey('${key}')">−</button>
+                    <span class="font-bold text-sm w-5 text-center">${item.quantity}</span>
+                    <button class="w-7 h-7 border border-gray-200 rounded-full text-sm flex items-center justify-center hover:border-primary hover:text-primary" onclick="addToCartKey('${key}')">+</button>
+                </div>
+                <span class="font-bold text-primary w-16 text-right">₹${lineTotal}</span>
+            </div>`;
+        }).join('<hr class="border-gray-100">');
+
+        const tax = subtotal * 0.05;
+        const grand = subtotal + tax;
+        const st = document.getElementById('d-chk-subtotal');
+        const tx = document.getElementById('d-chk-tax');
+        const gt = document.getElementById('d-chk-total');
+        const badge = document.getElementById('d-cart-badge');
+        if (st) st.innerText = `₹${subtotal.toFixed(2)}`;
+        if (tx) tx.innerText = `₹${tax.toFixed(2)}`;
+        if (gt) gt.innerText = `₹${grand.toFixed(2)}`;
+        if (badge) badge.innerText = cartEntries.reduce((s, [_, i]) => s + i.quantity, 0);
+    };
+
+    window.dAddToCart = (itemId) => {
+        // Delegate to shared mobile cart logic
+        if (window.handleAddItemClick) window.handleAddItemClick(itemId);
+        // Update cart badge
+        setTimeout(() => {
+            const cart = window.__hfCart || {};
+            const badge = document.getElementById('d-cart-badge');
+            if (badge) badge.innerText = Object.values(cart).reduce((s, i) => s + i.quantity, 0);
+        }, 100);
+    };
+
+    window.dPlaceOrder = () => {
+        if (window.placeOrder) {
+            window.placeOrder();
+            dNav('d-order-status');
+            
+            // Optional: simulate progress tracking animation
+            setTimeout(() => {
+                const bar = document.getElementById('d-order-progress-bar');
+                if (bar) bar.style.width = '66%';
+                const dIcon = document.getElementById('d-step-delivery-icon');
+                const dText = document.getElementById('d-step-delivery-text');
+                if (dIcon) {
+                    dIcon.classList.remove('bg-white', 'border-gray-200', 'text-gray-300');
+                    dIcon.classList.add('bg-success', 'border-success', 'text-white', 'shadow-md');
+                }
+                if (dText) {
+                    dText.classList.remove('text-gray-400');
+                    dText.classList.add('text-success');
+                }
+            }, 3000);
+        }
+    };
+
+    window.scrollDesktopCards = (dir) => {
+        const el = document.getElementById('d-signature-scroll');
+        if (el) el.scrollBy({ left: dir * 260, behavior: 'smooth' });
+    };
+
+    window.dLogin = () => {
+        const triggerLogin = document.getElementById('d-login-trigger');
+        const triggerProfile = document.getElementById('d-profile-trigger');
+        if (triggerLogin) triggerLogin.classList.add('hidden');
+        if (triggerProfile) triggerProfile.classList.remove('hidden');
+        dNav('d-profile');
+    };
+
+    window.dLogout = () => {
+        const triggerLogin = document.getElementById('d-login-trigger');
+        const triggerProfile = document.getElementById('d-profile-trigger');
+        if (triggerLogin) triggerLogin.classList.remove('hidden');
+        if (triggerProfile) triggerProfile.classList.add('hidden');
+        dNav('d-login');
+        alert('You have been logged out.');
+    };
+
+    function getDeskEmoji(item) {
+        if (!item) return '🍽️';
+        const n = item.name.toLowerCase();
+        if (n.includes('momo') || n.includes('dumpling')) return '🥟';
+        if (n.includes('roll') || n.includes('quesadilla')) return '🌯';
+        if (n.includes('pasta')) return '🍝';
+        if (n.includes('fries') || n.includes('potato')) return '🍟';
+        if (n.includes('rice')) return '🍚';
+        if (n.includes('noodle') || n.includes('hakka')) return '🍜';
+        if (n.includes('duck') || n.includes('peking')) return '🦆';
+        if (item.categoryId === 'chinese') return '🥡';
+        if (item.isVeg) return '🥗';
+        return '🍗';
+    }
+
+    // Init desktop on load
+    document.addEventListener('DOMContentLoaded', () => {
+        // Wait for main.js to expose db and cart
+        setTimeout(() => {
+            renderDSignature();
+            // Update cart badge
+            const cart = window.__hfCart || {};
+            const badge = document.getElementById('d-cart-badge');
+            if (badge) badge.innerText = Object.values(cart).reduce((s, i) => s + i.quantity, 0) || 0;
+        }, 300);
+    });
+    </script>
+    
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
